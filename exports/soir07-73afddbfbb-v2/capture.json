@@ -1,0 +1,135 @@
+{
+  "schema": "lightstage.capture/2",
+  "asset_id": "soir07-73afddbfbb",
+  "version": 2,
+  "task": "few_view_product",
+  "sample_only": true,
+  "mode": "shape",
+  "requested_details": [],
+  "status": "ready_for_trial",
+  "physical_scale_known": false,
+  "views_total": 2,
+  "coordinates": {
+    "handedness": "right",
+    "world_up": "+Y",
+    "world_front": "+Z",
+    "world_right": "+X",
+    "unit": "m",
+    "world_origin": "bottle_base_center",
+    "matrix_layout": "row arrays, column vectors",
+    "camera_axes": [
+      "right",
+      "down",
+      "forward"
+    ]
+  },
+  "images": [
+    {
+      "id": "view_01",
+      "image_path": "images/view_01_front.png",
+      "width": 896,
+      "height": 896,
+      "group": "geometry",
+      "view": "front",
+      "view_source": "sample_known",
+      "source": "synthetic_blender",
+      "reference_view": "front",
+      "pose_source": "known",
+      "camera_to_world": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          1.629e-7,
+          0.0546250008
+        ],
+        [
+          0,
+          -1.629e-7,
+          -1,
+          0.2720000148
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "intrinsics": {
+        "model": "PINHOLE",
+        "fx": 1692.4444444444443,
+        "fy": 1692.4444444444443,
+        "cx": 448,
+        "cy": 448,
+        "distortion": []
+      },
+      "azimuth_deg": 0,
+      "elevation_deg": 0,
+      "quality_override": false,
+      "holdout": false,
+      "use_for_modeling": true
+    },
+    {
+      "id": "view_02",
+      "image_path": "images/view_02_side.png",
+      "width": 896,
+      "height": 896,
+      "group": "geometry",
+      "view": "side",
+      "view_source": "sample_known",
+      "source": "synthetic_blender",
+      "reference_view": "side",
+      "pose_source": "known",
+      "camera_to_world": [
+        [
+          -4.37e-8,
+          -4.37e-8,
+          -1,
+          0.2720000148
+        ],
+        [
+          0,
+          -1,
+          4.37e-8,
+          0.0546250008
+        ],
+        [
+          -1,
+          0,
+          4.37e-8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "intrinsics": {
+        "model": "PINHOLE",
+        "fx": 1692.4444444444443,
+        "fy": 1692.4444444444443,
+        "cx": 448,
+        "cy": 448,
+        "distortion": []
+      },
+      "azimuth_deg": 90,
+      "elevation_deg": 0,
+      "quality_override": false,
+      "holdout": false,
+      "use_for_modeling": true
+    }
+  ],
+  "unselected_count": 0,
+  "notes": [
+    "view is a coarse observation, not a calibrated pose.",
+    "A ready status indicates input rules only."
+  ]
+}
