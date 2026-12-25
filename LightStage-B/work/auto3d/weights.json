@@ -1,0 +1,51 @@
+{
+  "repository": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+  "source": {
+    "LICENSE": "a37e08f3a2967aa04fd6b6b514ba9b4a75c836c2",
+    "NOTICE": "ac50b9fcff25220f38af1ced0b41427c50e71953",
+    "examples/shape_gen_multiview.py": "ff6452df03205c22df6dd1ebf0d4c1f7e34fe08a",
+    "hy3dgen/__init__.py": "8bb2bf86e283e50f0df2ecfba8fc66289df09901",
+    "hy3dgen/shapegen/__init__.py": "1b1f9cce42c1d2bef94bbb2d7b088d24e76fe01e",
+    "hy3dgen/shapegen/models/__init__.py": "8179353ba7a5bdb8bcc30baa64e319fb8f884d57",
+    "hy3dgen/shapegen/models/autoencoders/__init__.py": "20bbf8d9559f8d5de7d7ae2d88bbb0348a197dc4",
+    "hy3dgen/shapegen/models/autoencoders/attention_blocks.py": "a8e568a160fa968711af2c71c3a2efc743a47860",
+    "hy3dgen/shapegen/models/autoencoders/attention_processors.py": "f7b232eb0d16d67b9598a7e49f57d6616f2e5bed",
+    "hy3dgen/shapegen/models/autoencoders/model.py": "7401d534d374c53ac308170db6271207a7db9168",
+    "hy3dgen/shapegen/models/autoencoders/surface_extractors.py": "f4d8f63ab2cc56ddd2171f299519b226d77f2eba",
+    "hy3dgen/shapegen/models/autoencoders/volume_decoders.py": "d7bfd84647786b43d7815c788931326a305c7dca",
+    "hy3dgen/shapegen/models/conditioner.py": "d0d848c3b0d82eba4e4453d2c266f8fa7a1aeaaa",
+    "hy3dgen/shapegen/models/denoisers/__init__.py": "72609333e27d68d377905ba9e67655de7021c31b",
+    "hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py": "f6e22a0633b82b71cfdcaae256ff9d25c58db6b9",
+    "hy3dgen/shapegen/models/denoisers/hunyuandit.py": "42481eaea4107db4244638032e1203dcaf3d18f7",
+    "hy3dgen/shapegen/models/denoisers/moe_layers.py": "fe669783178e9fe5fc7c771acf6b0e153a1563b0",
+    "hy3dgen/shapegen/pipelines.py": "fc8acc6a793264d50f62b5b69573c67dfe216d4b",
+    "hy3dgen/shapegen/postprocessors.py": "d258369e2b9116090ade3c955d57215d1481138e",
+    "hy3dgen/shapegen/preprocessors.py": "8a9cb9ea1591363fb77f4e02351a0f945e3bc1ab",
+    "hy3dgen/shapegen/schedulers.py": "13f0da86b278679d427498128392a7a1ad69b2e6",
+    "hy3dgen/shapegen/surface_loaders.py": "793958dc61c158cef880ccfe6c5de312d92473cd",
+    "hy3dgen/shapegen/utils.py": "6ac8f5d42c47df0dc765e2cd28b352bed0a2dd8e",
+    "requirements.txt": "abdab84e043a82dc588767e52e925971dd183d4f"
+  },
+  "model": {
+    "mv.safetensors": {
+      "path": "hunyuan3d-dit-v2-mv/model.fp16.safetensors",
+      "size": 4928151562,
+      "sha256": "d36f5881bcdc56726b73e517cd444c13c60732431622da7268145355c8d38e9c"
+    },
+    "config.yaml": {
+      "path": "hunyuan3d-dit-v2-mv/config.yaml",
+      "size": 1608,
+      "sha256": "315fd5bf601d1d103130b9fda202f1bd28eda495e68ed1621bc823d5519c5e5b"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "size": 17828,
+      "sha256": "e5e6e2041e18326d82cd105a1b9404e36db55263dd9d42d4989f917c2501b67b"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "size": 32064,
+      "sha256": "7b7ace3714c188b7a27e20edbcceaaac836540bbb63759a37039e5624c8f6bbc"
+    }
+  }
+}

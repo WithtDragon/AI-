@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>模型检查 · LightStage 3D</title>
+<style>
+:root{color-scheme:dark;--fg:#f1f6f6;--m:#9ba9ab;--bd:#394347;--c:#abebdc;font:14px/1.56 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--fg);background:#14181a}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:62px minmax(0,1fr)}header,nav,footer,.badge,.controls{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid var(--bd);padding:0 24px;gap:18px}header b{font-weight:600;letter-spacing:-.7px;font-size:19px}b em{font-weight:400;color:var(--c);font-style:normal}header span{color:var(--m);font-size:13px}header span:last-child{margin-left:auto}.icon{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:1.5}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0}.stage{position:relative;min-height:270px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#364448 0,#222c30 50%,#141a1d);isolation:isolate}.stage.light{background:radial-gradient(ellipse at 50% 42%,#fafafa,#a7b3b4);color:#263134}
+canvas{position:absolute;width:100%;height:100%;z-index:-1;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav{position:absolute;top:19px;left:20px;background:#13191bd9;border:1px solid var(--bd);border-radius:10px;padding:4px;gap:2px}
+button,a{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:13px;text-decoration:none;color:var(--fg);border:1px solid var(--bd);background:#21282b;cursor:pointer;border-radius:7px;padding:8px 13px;min-height:36px;transition:background .15s}button:hover,a:hover{background:#333e42;border-color:#687679}nav button{border:0;background:none}button[aria-pressed=true]{color:var(--c);background:#344746}
+#opt{background:var(--c);color:#112421;border:none}#opt:hover{background:#d0f8ed}.controls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:4px;gap:5px;white-space:nowrap;border-radius:10px;background:#111718cc}.controls button{padding:6px 11px;border:0;background:#252d31}.controls button[aria-pressed=true]{background:#334746}#angle{font:12px/1.6 Consolas,monospace;color:#c9dbdc;margin:0 7px}
+aside{overflow:auto;padding:25px 22px;background:#181e20;border-left:1px solid var(--bd)}
+h1{font-size:22px;font-weight:550;line-height:1.3;margin:5px 0 0;letter-spacing:-.5px}h2{font-size:14px;font-weight:600;margin:0 0 16px}.badge{color:var(--c);font:11px/1.6 Consolas,monospace;letter-spacing:1px}.badge:before{display:block;content:"";width:6px;height:6px;border-radius:50%;background:currentColor}p{font-size:13px;color:var(--m);margin:13px 0 0;line-height:1.75}
+hr{border:0;height:1px;background:var(--bd);margin:21px 0}dl{display:grid;grid-template-columns:auto 1fr;margin:0;gap:11px;font-size:13px}dt{color:var(--m)}dd{text-align:right;margin:0;font-variant-numeric:tabular-nums}footer{margin-top:16px;display:grid;gap:8px}#err{padding:26px;position:absolute;top:25%;max-width:400px;background:#512e27;color:white}#xray{display:flex;justify-content:space-between;gap:8px;margin-top:15px}#xray button{flex:1;font-size:12px;padding:6px}span.ver{font-size:11px;color:#99aaad;font-family:Consolas,monospace}
+[hidden]{display:none!important}
+@media(max-width:760px){header{padding:0 13px;gap:8px}header span:last-child{display:none}body{height:auto;grid-template-rows:52px auto}main{grid-template-columns:1fr;grid-template-rows:65svh auto}aside{border-left:0;border-top:1px solid var(--bd);padding:21px}nav{top:10px;left:10px}.controls{bottom:10px;gap:3px}.controls button{padding:5px 8px}#angle{margin:0 4px}.badge{font-size:11px}}
+</style>
+<header><svg viewBox="0 0 24 24" class="icon"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><b>LightStage <em>3D</em></b><span>模型检查</span><span>按住拖动旋转　滚轮缩放　右键平移</span></header>
+<main>
+<div class="stage" id="stage"><canvas id="view" tabindex="0" aria-label="三维模型，可拖动或按方向键转动"></canvas>
+<nav><button id="raw" aria-pressed="true">原始网格</button><button id="rgb" aria-pressed="false">照片投色</button></nav>
+<div class="controls"><button id="spin" aria-pressed="false">环绕</button><button id="reset">正面</button><button id="zoomout" aria-label="缩小">−</button><button id="zoomin" aria-label="放大">＋</button><button id="bg">浅背景</button><span id="angle">0°</span></div>
+<p id="err" hidden></p></div>
+<aside>
+<div class="badge">HUNYUAN3D-2MV</div><h1 id="title">几何初模</h1>
+<p id="desc"></p>
+<div id="xray"><button id="edge" aria-pressed="false">显示网格线</button><button id="normal" aria-pressed="false">显示法线</button></div>
+<hr><dl><dt>输入视角</dt><dd id="views"></dd><dt>三角面</dt><dd id="faces"></dd><dt>网格封闭性</dt><dd id="seal"></dd><dt>图像投色覆盖</dt><dd id="cover"></dd><dt>推理管线用时</dt><dd id="secs"></dd><dt>随机种子</dt><dd id="seed"></dd></dl>
+<hr><h2>本次资产</h2>
+<footer><a href="Optical.html" id="opt" hidden>打开光学近似预览 ↗</a><a id="save" download>下载当前 GLB</a></footer>
+<p id="note"></p><p>网格封闭仅表示边界闭合。材质、内腔和真实尺寸需要另外验证。</p>
+</aside></main>
+<script>
+const get=id=>document.getElementById(id),data=__INFO__,{summary:s,report:r}=data;
+const text=(id,x)=>get(id).textContent=x;
+const glbs=['__RAW__','__PAINT__'].map(b64=>{let s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a});
+const files=glbs.map(g=>URL.createObjectURL(new Blob([g],{type:'model/gltf-binary'})));
+const label={front:'正',back:'背',left:'左',right:'右'};
+text('views',s.views.map(k=>label[k]).join(' · '));text('seed',s.seed);text('secs',s.elapsed.toFixed(1)+' 秒');
+get('opt').hidden=!r.optical;
+text('note',r.optical?'光学预览另用直身喷雾瓶模板估算壁厚和泵头。内构和印刷分离结果需人工核对。':r.requested==='bottle'?'瓶型或可用信息不足，已保留常规网格。':'保留原网格和独立投色副本，可导入 Blender 编辑。');
+let index=0,draw=()=>{};
+function mode(i){index=i;get('raw').setAttribute('aria-pressed',i===0);get('rgb').setAttribute('aria-pressed',i===1);
+text('title',i?'照片投色':'几何初模');text('desc',i?((r.fit.suitable&&r.requested==='bottle')?'已根据轮廓修正直身段。':'')+(r.uv?'照片沿瓶身展开成 UV 贴图，保留原有光影。':'顶点颜色包含拍摄时的光影。')+'未覆盖处为估计色。细字和透明处易失真。':'混元多视角模型输出，当前用中性材质查看凹凸。凹洞和局部鼓包可能来自反光或遮挡。');
+text('faces',data.counts[i].toLocaleString());text('seal',(i?r.processed_watertight:r.original_watertight)?(i&&r.uv?'封闭 · 含 UV 缝':'封闭'):'有开口');text('cover',i?(r.coverage_by_vertex*100).toFixed(1)+'% 顶点':'—');
+get('save').href=files[i];get('save').download=i?'Photo_color.glb':'Hunyuan_raw.glb';text('save',i?'下载投色 GLB ↓':'下载原始 GLB ↓');draw()}
+get('raw').onclick=()=>mode(0);get('rgb').onclick=()=>mode(1);mode(0);
+start().catch(e=>{get('err').hidden=false;text('err','显示失败。可以先下载 GLB 到 Blender 查看。 '+e.message);console.error(e)});
+async function start(){
+const canvas=get('view'),g=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true});if(!g)throw Error('需要 WebGL 2');
+const pg=g.createProgram();
+function add(type,src){const sh=g.createShader(type);g.shaderSource(sh,'#version 300 es\n'+src);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));g.attachShader(pg,sh)}
+add(g.VERTEX_SHADER,'precision highp float;layout(location=0)in vec3 pos; layout(location=1)in vec3 n; layout(location=2)in vec4 color;layout(location=3)in vec2 uv;out vec2 T;out vec3 N,C;uniform mat3 rot;uniform vec4 center,screen;void main(){vec3 v=rot*((pos-center.xyz)*center.w);gl_Position=vec4(v.xy*screen.xy+screen.zw,-v.z*.32,1.);N=rot*n;C=color.rgb;T=uv;}');
+add(g.FRAGMENT_SHADER,'precision highp float;in vec3 N,C;in vec2 T;uniform sampler2D tex;out vec4 frag;uniform int style;void main(){vec3 n=normalize(N);float dif=dot(n,normalize(vec3(-.57,.68,.63)));float u=pow(max(dot(n,normalize(vec3(-.38,.44,.89))),0.),25.);float f=pow(1.-abs(n.z),3.);vec3 c=vec3(.84,.872,.882)*(.29+.66*max(0.,dif)+.13*max(0.,n.x)+.08*n.y)+vec3(.15*u)+vec3(.10,.16,.19)*f;if(style==1)c=C*(.78+.22*max(0.,dif))+.055*u+.05*f;if(style==4)c=texture(tex,T).rgb*(.84+.16*max(0.,dif))+.025*u+.016*f;if(style==2)c=.5+.5*n;if(style==3)c=vec3(.12,.22,.25);frag=vec4(c,1.);}');
+g.linkProgram(pg);if(!g.getProgramParameter(pg,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pg));
+g.useProgram(pg);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
+const loc=k=>g.getUniformLocation(pg,k),rot=loc('rot'),screen=loc('screen'),center=loc('center'),style=loc('style');
+async function parse(bytes){
+ const view=new DataView(bytes.buffer),len=view.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+len))),p=j.meshes[0].primitives[0],base=28+len;
+ const vao=g.createVertexArray();g.bindVertexArray(vao);
+ const upload=(t,data)=>{let b=g.createBuffer();g.bindBuffer(t,b);g.bufferData(t,data,g.STATIC_DRAW);return b};
+ const getA=k=>{let a=j.accessors[k],v=j.bufferViews[a.bufferView],off=base+(v.byteOffset||0)+(a.byteOffset||0);return {a,v,off}};
+ for(const [k,i] of [['POSITION',0],['NORMAL',1],['COLOR_0',2],['TEXCOORD_0',3]]){
+  if(!(k in p.attributes))continue;
+  let {a,v,off}=getA(p.attributes[k]);upload(g.ARRAY_BUFFER,bytes.subarray(off,off+v.byteLength));g.enableVertexAttribArray(i);
+  g.vertexAttribPointer(i,Number(a.type.slice(-1)),a.componentType,!!a.normalized||a.componentType===5121,v.byteStride||0,0)
+ }
+ let {a,v,off}=getA(p.indices),ix=a.componentType===5125?new Uint32Array(bytes.buffer,off,a.count):new Uint16Array(bytes.buffer,off,a.count);
+ let lines=new Uint32Array(ix.length*2);
+ for(let i=0;i<ix.length;i+=3){let k=i*2;lines[k]=ix[i];lines[k+1]=lines[k+2]=ix[i+1];lines[k+3]=lines[k+4]=ix[i+2];lines[k+5]=ix[i]}
+ let tri=upload(g.ELEMENT_ARRAY_BUFFER,ix),wire=upload(g.ELEMENT_ARRAY_BUFFER,lines);
+ let xyz=j.accessors[p.attributes.POSITION],c=xyz.min.map((x,i)=>(x+xyz.max[i])*.5);c.push(2/Math.max(...xyz.max.map((x,i)=>x-xyz.min[i])));
+ let map=null;
+ if(j.images?.[0]){
+  const im=j.images[0],vw=j.bufferViews[im.bufferView],offset=base+(vw.byteOffset||0);
+  const img=await createImageBitmap(new Blob([bytes.subarray(offset,offset+vw.byteLength)],{type:im.mimeType}));
+  map=g.createTexture();g.bindTexture(g.TEXTURE_2D,map);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.generateMipmap(g.TEXTURE_2D);
+  img.close()
+ }
+ return {vao,tri,wire,c,count:ix.length,type:a.componentType,map}
+}
+const models=await Promise.all(glbs.map(parse));let az=0,el=0,z=1,x=0,y=0,spin=false,edge=false,normal=false,drag=null,last=0;
+const limit=(x,l,h)=>Math.max(l,Math.min(h,x)),pi=Math.PI;
+draw=()=>{
+ let w=canvas.width,h=canvas.height,m=models[index],v=.78*z*Math.min(w,h);
+ let a=Math.cos(az),b=Math.sin(az),c=Math.cos(el),d=Math.sin(el);
+ g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+ g.uniformMatrix3fv(rot,false,new Float32Array([a,-b*d,b*c,0,c,d,-b,-a*d,a*c]));
+ g.uniform4fv(center,m.c);g.uniform4f(screen,v/w,v/h,x,y);g.bindVertexArray(m.vao);
+ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.tri);if(m.map)g.bindTexture(g.TEXTURE_2D,m.map);g.uniform1i(style,normal?2:m.map?4:index);if(edge){g.enable(g.POLYGON_OFFSET_FILL);g.polygonOffset(1,1)}
+ g.drawElements(g.TRIANGLES,m.count,m.type,0);g.disable(g.POLYGON_OFFSET_FILL);
+ if(edge){g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.wire);g.uniform1i(style,3);g.drawElements(g.LINES,2*m.count,g.UNSIGNED_INT,0)}
+ text('angle',Math.round(((az*180/pi)%360+360)%360)%360+'°')
+};
+function resize(){let d=Math.min(2,devicePixelRatio);canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);draw()}
+new ResizeObserver(resize).observe(canvas);resize();document.body.dataset.ready='1';
+function rotate(t){if(!spin)return;if(last)az+=Math.min(64,t-last)*.00045;last=t;draw();requestAnimationFrame(rotate)}
+function toggle(b){if(b===spin)return;spin=b;get('spin').setAttribute('aria-pressed',spin);text('spin',spin?'暂停':'环绕');last=0;if(spin)requestAnimationFrame(rotate)}
+get('spin').onclick=()=>toggle(!spin);get('reset').onclick=()=>{toggle(false);az=el=x=y=0;z=1;draw()};
+get('bg').onclick=()=>text('bg',get('stage').classList.toggle('light')?'深背景':'浅背景');
+get('edge').onclick=()=>{edge=!edge;get('edge').setAttribute('aria-pressed',edge);draw()};
+get('normal').onclick=()=>{normal=!normal;get('normal').setAttribute('aria-pressed',normal);draw()};
+function zoom(k){z=limit(z*k,.35,9);draw()}
+get('zoomin').onclick=()=>zoom(1.23);get('zoomout').onclick=()=>zoom(1/1.23);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))},{passive:false});
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{toggle(false);canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,el,x,y,e.button===2||e.shiftKey]};
+canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[6]){x=drag[4]+2*dx/canvas.clientWidth;y=drag[5]-2*dy/canvas.clientHeight}else{az=drag[2]-dx*.009;el=limit(drag[3]+dy*.009,-1.55,1.55)}draw()};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null;
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();az+=(e.key==='ArrowLeft'?-.09:e.key==='ArrowRight'?.09:0);el=limit(el+(e.key==='ArrowUp'?.08:e.key==='ArrowDown'?-.08:0),-1.55,1.55);draw()};
+}
+</script></html>

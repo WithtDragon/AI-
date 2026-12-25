@@ -1,0 +1,6 @@
+* -text
+*.cmd -text whitespace=cr-at-eol
+*.png binary
+*.blend binary
+demo/index.html -diff
+demo/assets/*.js -diff -merge

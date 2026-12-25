@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>照片建模 · LightStage 3D</title><link rel="stylesheet" href="app.css"><link rel="icon" href="data:,"></head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v5a1 1 0 001 1h14a1 1 0 001-1v-5"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+</defs></svg>
+<header><div class="shell"><div class="brand"><svg><use href="#cube"/></svg><b>LightStage <em>3D</em></b></div><span id="work">照片建模</span><div id="local"><i></i><span>正在连接本机</span></div></div></header>
+<main class="shell">
+<div class="heading"><div><h1>从照片生成 3D 模型</h1><p>同一件物品，保持直立。只放正面也能生成，补充侧面和背面有助于约束形状。</p></div><button id="help">拍摄要点<span>?</span></button></div>
+<div class="layout">
+<div class="left">
+<section id="input">
+<div class="row" style="flex-wrap:wrap"><h2>产品视角</h2><div class="tools" style="flex-wrap:wrap"><button id="fromA" title="导入拍摄助手导出的 ZIP">导入 A 包</button><button id="openVideo"><svg><use href="#film"/></svg>视频取帧</button><button id="batch"><svg><use href="#up"/></svg>添加照片</button></div></div>
+<input type="file" id="captureZip" accept=".zip,application/zip" hidden>
+<p id="captureNote" role="status" hidden style="color:var(--accent);margin-top:12px"></p>
+<input type="file" id="multi" accept="image/jpeg,image/png,image/webp,image/bmp" multiple hidden>
+<input type="file" id="movie" accept="video/*" hidden>
+<div id="cards"></div>
+<div id="hint" class="line"><span id="tip">拖到对应位置，或一次选择 1–4 张照片。</span><button id="clear" class="flat" disabled>全部清空</button></div>
+</section>
+<section id="result" hidden>
+<div class="row"><h2>已生成的模型</h2><span id="jobID"></span></div>
+<dl><div><dt>使用视角</dt><dd id="viewCount"></dd></div><div><dt>三角面</dt><dd id="faces"></dd></div><div><dt>推理用时</dt><dd id="secs"></dd></div><div><dt>原始网格</dt><dd id="sealed"></dd></div></dl>
+<div class="row links"><a target="_blank" rel="noopener" id="preview" class="mainButton">旋转检查模型 <svg><use href="#expand"/></svg></a><a target="_blank" rel="noopener" id="optics">光学近似预览 ↗</a><a id="raw" download>原始 GLB ↓</a><a id="tinted" download>投色 GLB ↓</a><a id="blend" download hidden>分件模型 ↓</a></div>
+<p id="caution"></p><div id="folder"></div>
+</section>
+<div id="route"><span>01</span>主体分割<b></b><span>02</span>混元建模<b></b><span>03</span>网格与投色</div>
+</div>
+<aside>
+<h2>生成设置</h2>
+<fieldset><legend>产品类别</legend>
+<label class="radio"><input type="radio" name="mode" value="bottle" checked><div><strong>直身透明喷雾瓶</strong><p>保留完整外轮廓。符合瓶型时加做材质与折射预览。</p></div></label>
+<label class="radio"><input name="mode" type="radio" value="auto"><div><strong>通用物品</strong><p>保留孔洞，按模型生成的形状投色。</p></div></label></fieldset>
+<label class="quality">网格精度<select id="quality"><option value="normal">标准 · 320</option><option value="fine">精细 · 384</option></select></label>
+<label class="check"><input type="checkbox" id="auto">主体检查通过后自动建模</label>
+<div class="action"><button class="mainButton" id="go" disabled><span>检测主体</span><svg><use href="#arrow"/></svg></button>
+<div id="bar" hidden><div></div></div><p id="status" role="status" aria-live="polite">正在连接本机…</p><button class="flat" hidden id="edit">重新选择照片</button></div>
+</aside>
+</div>
+<div role="alert" id="alert" hidden></div>
+<footer><div><b>Hunyuan3D-2mv</b> <span>·</span> BiRefNet Lite <span>·</span> 本地推理</div><p>照片仅在本机处理。输出包含分割图。<a href="license" rel="noopener" target="_blank">模型许可 ↗</a></p></footer>
+</main>
+<dialog id="guide"><div class="row"><h2>让模型看清形状</h2><button data-close class="flat">关闭</button></div>
+<ol><li>主体和灯不动，绕着拍。手机用 1×，锁住对焦和曝光。画面上下各留少量空白。</li><li>镜头与瓶身中部等高。正面向着你时，走到你的左手边拍左侧，背面和右侧各补一张。正面要拍清文字。</li><li>透明边缘用浅灰背景和大面积柔光。分割漏掉泵头或混入背景时，先裁出产品周围再检测，也可上传选好主体的透明 PNG。</li><li>输入视频时拖动进度条，在清晰的位置点对应视角。每个位置只留一帧。</li></ol>
+<p>混元主要生成外形。照片投色保留现场光影。直身喷雾模板的内腔、材质、液面和文字分离都可能出错，不能当作实物测量。</p></dialog>
+<dialog id="pick"><div class="row"><h2>从视频选取视角</h2><button data-close class="flat">完成</button></div><video id="video" playsinline controls muted preload="auto"></video>
+<div class="line"><button id="prev">− 0.1 秒</button><span id="clock"></span><button id="next">＋ 0.1 秒</button></div><div class="tools" id="shots"></div><p>暂停在清晰的画面，点击对应角度。重复点击可替换。取帧只使用画面，不保存音频。</p></dialog>
+<dialog id="cropDialog"><div class="row"><h2>框出完整产品</h2><button data-close class="flat">取消</button></div><canvas id="crop" aria-label="拖动标出产品区域"></canvas><p>按住鼠标画框，给产品四周留一点背景。裁剪仅影响这次输入。</p><div class="row"><button id="uncrop">恢复原图</button><button class="mainButton" id="confirmCrop" disabled>使用选区</button></div></dialog>
+<dialog id="whichSide" aria-labelledby="sideTitle">
+<div class="row"><h2 id="sideTitle">这张侧面是从哪边拍的？</h2><button class="flat" data-close>取消</button></div>
+<img id="sidePreview" alt="交接包里的侧面照片" style="display:block;max-width:100%;height:30vh;margin:16px auto;object-fit:contain">
+<p>面对产品正面时，你走到自己的左手边还是右手边拍了这张照片？如果只拍了斜侧面，可以先跳过。</p>
+<div class="tools" style="flex-wrap:wrap;margin-top:16px"><button id="sideLeft">左侧</button><button id="sideRight">右侧</button><button class="flat" id="sideSkip">跳过侧面</button></div>
+</dialog>
+<script src="app.js"></script>
+<script src="capture.js"></script>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>LightStage 3D  |  光学摄影棚</title>
+<style><!--style--></style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><g fill="none" stroke-width="1.7" stroke="currentColor"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(40 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-40 20 20)"/></g><circle fill="#96e3d4" cx="20" cy="20" r="3.1"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M9 5.7a7.2 7.2 0 0 1 10.2 7.7M17.5 16.4A7.2 7.2 0 0 1 4.8 11"/><path d="M20.6 7c4.3 2.2-1.3 6.4-7.7 8s-11.2 1.4-11.5-1S5 9.6 10 8"/><circle cx="12" cy="7.5" r="1.8"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20M6 15l2-2 3 3M15 11l3-3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="compress" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.5 2c-1.6 1.3-1.8 1.2-1.8 2.7M12 17h.01"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M5 7h2.2L9 4h6l1.8 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3.9 6.2v5.2h5.2"/><path d="M4.4 10.4A8 8 0 1 1 6.1 17"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="6" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="19" cy="18" r="1.6"/></g></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M7 4.4v15.2l12-7.6Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6.5 5h3v14h-3zM14.5 5h3v14h-3z"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="panelIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol><symbol id="lamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M5 19l1.5-1.5M19 5l-1.5 1.5M19 19l-1.5-1.5"/></symbol><symbol id="room" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 14l5-4 4 4 4-2 5 3"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol><symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-1 2.8-6.5 8.6-6.5 12.4a6.5 6.5 0 1 0 13 0C18.5 10.6 13 4.8 12 2ZM9 15q0 2 2 2.5"/></symbol><symbol id="load" viewBox="0 0 24 24"><path d="M5 20h14a2 2 0 0 0 2-2v-3M3 15v3a2 2 0 0 0 2 2M12 3v13m-5-5 5 5 5-5"/></symbol><symbol id="adjust" viewBox="0 0 24 24"><path d="M3 6h12M19 6h2M3 12h3M10 12h11M3 18h10M17 18h4"/><circle cx="17" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol><symbol id="ctrl" viewBox="0 0 24 24"><path d="m8 7 5 5-5 5"/></symbol></defs></svg>
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>LightStage <b>3D</b></div>
+<nav><span class="active"><svg aria-hidden="true"><use href="#orbit"/></svg>光学摄影棚</span><a href="LightStage_360.html" title="打开同目录下的 3DGS 外观记录" aria-label="打开同目录下的 3DGS 外观记录"><svg aria-hidden="true"><use href="#cloud"/></svg>实拍 3DGS</a></nav>
+<div class="actions"><button class="icon" id="help" aria-label="操作与模型说明" title="操作与模型说明"><svg aria-hidden="true"><use href="#helpIcon"/></svg></button><button class="icon" id="fullscreen" aria-label="全屏查看" title="全屏查看"><svg aria-hidden="true"><use href="#expand"/></svg></button><button class="icon" id="togglePanel" aria-label="显示或隐藏布光面板" title="显示或隐藏布光面板"><svg aria-hidden="true"><use href="#panelIcon"/></svg></button>
+<button id="save" class="primary" title="导出当前画面为 PNG" aria-label="导出预览图 PNG" disabled><svg aria-hidden="true"><use href="#camera"/></svg><span>保存图片</span></button></div>
+</header>
+<main>
+<section class="mainArea" aria-label="摄影棚">
+<div id="stage">
+<canvas tabindex="0" id="viewport" aria-label="可旋转的透明瓶。方向键控制相机，空格自动环绕，拖动旋转，滚轮缩放，右键拖动画面平移。"></canvas>
+<div class="title"><b>驱蚊花露水</b><small>190 mL<span>·</span>实时光学近似</small></div>
+<div class="viewtools"><button id="camMode" title="拖动旋转相机" aria-label="拖动旋转相机" aria-pressed="true"><svg aria-hidden="true"><use href="#orbit"/></svg><span>相机</span></button><button id="keyMode" title="拖动移动主灯" aria-label="拖动移动主灯" aria-pressed="false"><svg aria-hidden="true"><use href="#lamp"/></svg><span>主灯</span></button></div>
+<div class="gizmo"><svg viewBox="0 0 112 88" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><ellipse cx="56" cy="41" rx="40" ry="23" opacity=".58" stroke-dasharray="2 3"/><path d="M47 42v-8c0-6 18-6 18 0v8c0 6-18 6-18 0M47 34c0 5 18 5 18 0" opacity=".86"/><path id="lightLine" stroke="#ffd99f" opacity=".84"/><path id="eyeLine" d="M56 53v10" stroke="#a4efdf"/></g><circle id="lightPoint" cx="0" cy="0" r="4" fill="#ffdcaa"/><path d="M51 69h10l-5-8Z" fill="#a4efdf"/></svg><div>俯角 <strong id="heightNow">13.5°</strong></div></div>
+<div id="status" aria-live="polite"></div>
+<div id="loader"><div class="ring"></div><b id="loadText">准备光学预览</b><small>正在编译本机显卡程序</small></div>
+<div id="fail" hidden><strong>此处暂时无法显示 3D 画面</strong><p id="error"></p><p>请使用启用了图形加速的新版 Edge 或 Chrome。</p><button id="retry">重新加载</button></div>
+</div>
+<footer>
+<div class="orbitBtns"><button class="icon" id="play" aria-label="自动环绕（空格）" title="自动环绕（空格）"><svg aria-hidden="true"><use href="#triangle"/></svg></button><button class="icon" id="restoreView" aria-label="相机复位（双击画面）" title="相机复位（双击画面）"><svg aria-hidden="true"><use href="#fit"/></svg></button><output for="azimuth" id="degree">007°</output></div>
+<div class="rail"><canvas id="ruler" aria-hidden="true"></canvas><input id="azimuth" aria-label="相机环绕角度" type="range" min="0" max="360" step=".1" value="6.5"></div>
+<div class="zoomBtns"><button class="icon" id="zoomOut" aria-label="缩小" title="缩小"><svg aria-hidden="true"><use href="#minus"/></svg></button><button id="scaleReset" title="还原缩放">100%</button><button class="icon" id="zoomIn" aria-label="放大" title="放大"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+</footer></section>
+<aside id="panel" aria-label="光学参数">
+<div class="panelTop"><strong><svg aria-hidden="true"><use href="#adjust"/></svg>摄影棚设置</strong><button id="resetAll" title="重置相机、灯光和材质"><svg aria-hidden="true"><use href="#resetIcon"/></svg>重置</button><button class="icon" id="hidePanel" aria-label="关闭面板" title="关闭面板"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+<div class="scroll">
+<section class="lightBox"><h2><svg aria-hidden="true"><use href="#lamp"/></svg>主灯<button id="mirror" title="将主灯左右对调">左右换光</button></h2>
+<div class="measure"><label for="key">方位角</label><output for="key" id="keyOut"></output><input id="key" type="range" min="-180" max="180" step="0.5" value="-36"></div>
+<div class="measure"><label for="power">强度</label><output for="power" id="powerOut"></output><input id="power" type="range" min="0" max="240" step="1" value="100"></div>
+<div class="measure"><label for="size">柔光箱尺寸</label><output for="size" id="sizeOut"></output><input id="size" type="range" min="35" max="250" step="1" value="100"></div>
+<div class="measure"><label for="temp">色温</label><output for="temp" id="tempOut"></output><input id="temp" type="range" min="2700" max="9000" step="50" value="5700"></div></section>
+<section class="surround"><h2><svg aria-hidden="true"><use href="#room"/></svg>环境</h2>
+<div class="sets" role="group" aria-label="选择摄影棚环境"><button data-set="0" aria-pressed="true"><i class="wood"></i>木质桌面</button><button data-set="1" aria-pressed="false"><i class="gray"></i>柔光灰</button><button data-set="2" aria-pressed="false"><i class="stripes"></i>折射测试</button></div>
+</section>
+<section class="plastic"><details id="materials"><summary>塑料材质<span>估计值</span></summary><div class="measure"><label for="rough">瓶壁粗糙度</label><output for="rough" id="roughOut"></output><input id="rough" type="range" min="0.025" max="0.31" step="0.001" value="0.112"></div>
+<div class="measure"><label for="mm">壁厚估计</label><output for="mm" id="mmOut"></output><input id="mm" type="range" min="0.4" max="1.14" step="0.01" value="0.81"></div>
+<div class="measure"><label for="density">瓶身色深</label><output for="density" id="densityOut"></output><input id="density" type="range" min="20" max="200" step="1" value="100"></div>
+<div class="measure"><label for="haze">喷头雾度</label><output for="haze" id="hazeOut"></output><input id="haze" type="range" min="0" max="100" step="1" value="42"></div></details></section>
+<section class="plastic"><details id="partsFit"><summary>喷头和吸管<span>微调</span></summary>
+<div class="measure"><label for="yaw">喷口偏转</label><output for="yaw" id="yawOut"></output><input id="yaw" type="range" min="-180" max="180" step="1" value="0"></div>
+<div class="measure"><label for="tubeX">管底左右偏移</label><output for="tubeX" id="tubeXOut"></output><input id="tubeX" type="range" min="-75" max="75" step="1" value="0"></div>
+<div class="measure"><label for="tubeY">管底前后偏移</label><output for="tubeY" id="tubeYOut"></output><input id="tubeY" type="range" min="-75" max="75" step="1" value="0"></div></details></section>
+<section class="object"><h2><svg aria-hidden="true"><use href="#drop"/></svg>瓶内与印刷</h2>
+<div class="toggles"><label class="toggle">印刷<input type="checkbox" role="switch" id="ink" checked></label><label class="toggle">吸管<input type="checkbox" role="switch" id="stem" checked></label><label class="toggle">液体<input type="checkbox" role="switch" id="fluid" checked></label></div>
+<div id="liquidSettings"><div class="measure"><label for="level">液面高度（估计）</label><output for="level" id="levelOut"></output><input id="level" type="range" min="-4.1" max="2.73" step="0.001" value="0.681"></div><div class="measure"><label for="ior">液体折射率</label><output for="ior" id="iorOut"></output><input id="ior" type="range" min="1" max="1.6" step="0.001" value="1.349"></div></div>
+</section>
+</div>
+<div class="presets"><button id="saveRig" title="保存可导入的 JSON 参数"><svg aria-hidden="true"><use href="#load"/></svg>保存参数</button><button id="restoreRig" title="导入已保存的 LightStage 参数">载入参数</button><input type="file" id="openRig" accept=".json,application/json" hidden></div>
+</aside>
+</main>
+<dialog id="guide"><div class="dialogHead"><strong>光学摄影棚</strong><button class="icon" id="closeHelp" aria-label="关闭" title="关闭"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+<div class="how">
+<h3>先看瓶子怎样转</h3><p>左键拖动画面环绕，双击复位。滚轮或双指缩放，右键或按住 Shift 拖动平移。按空格自动绕拍，方向键微调。</p>
+<h3>再把灯移到另一边</h3><p>选「主灯」左右拖动，也可以点「左右换光」。右下角的浅绿色三角是相机，金色圆点是主灯，二者独立。液面静止，投影随主灯改变。</p>
+<h3>查看塑料的光泽</h3><p>展开「塑料材质」，调节粗糙度、侧壁厚度、色深和喷头雾度。网页近似计算高光扩散。实际参数尚未测量，保存后可在 Cycles 场景中继续调整。</p><h3>校对喷头和吸管</h3><p>转到正面或侧面，展开「喷头和吸管」。正值向右或向背面弯，百分比按该方向瓶身半径计算。接头固定，管底限制在瓶腔内。喷口按初始估计旋转。保存参数后也可以在 Cycles 中重建。</p><h3>看穿瓶子的光路</h3><p>切到「折射测试」，临时关闭印刷，观察条纹在液面上下的偏移。关闭液体试试看。开启液体时，贴壁处有轻微弯月面。</p>
+<h3>哪些来自实拍</h3><p>轮廓比例、表面起伏估计、喷头纹理和印刷来自两段手机视频。泵芯、吸管路径、液位、壁厚和折射率包含估计。此处用解析几何计算折射、反射与吸收，罩壳、吸管透光和桌面投影采用近似。额外的柔光条随主灯移动。此处保存的是屏幕预览。</p>
+<p>「实拍 3DGS」在同目录单独打开，保留原现场光影。两种显示方式使用不同数据。精细出图请用随附 Blender 场景及 Cycles。</p></div></dialog>
+<img id="pumpTex" hidden alt="" src="<!--pump-->"><img id="slopeTex" hidden alt="" src="<!--slope-->">
+<img id="frontTex" hidden alt="" src="<!--front-->"><img id="backTex" hidden alt="" src="<!--back-->">
+<script type="application/json" id="parameters"><!--params--></script>
+<script type="application/glsl" id="shader"><!--frag--></script>
+<script><!--optics--></script>
+<script><!--app--></script></body></html>

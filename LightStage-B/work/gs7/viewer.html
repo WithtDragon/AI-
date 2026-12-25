@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src 'self'; base-uri 'none'; connect-src 'none'">
+<meta name="color-scheme" content="dark">
+<title>LightStage 3D · 驱蚊花露水</title>
+<style>
+:root{--ink:#eef3f2;--muted:#a3afaf;--teal:#96e3d4;--rule:#ffffff21;--ground:#101415;--soft:#ffffff0d;--mono:'Cascadia Mono','SFMono-Regular',Consolas,monospace;--pad:clamp(17px,2.9vw,62px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;color:var(--ink);background:var(--ground);font-family:'Segoe UI Variable','Segoe UI','PingFang SC','Microsoft YaHei UI','Microsoft YaHei',sans-serif;font-size:14px}
+body{display:grid;grid-template-rows:68px minmax(0,1fr) 92px;user-select:none;-webkit-user-select:none}
+button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;gap:8px;transition:background .18s,color .18s,box-shadow .18s}
+button:hover{background:var(--soft);color:white}
+button:active{background:#ffffff1a}
+button:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{color:var(--teal);background:#96e3d412}
+button svg,svg.ico{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p{margin:0}
+.icon{width:40px;height:40px;color:#d5dddc}
+header,footer{position:relative;display:grid;align-items:center;grid-template-columns:minmax(168px,1fr) auto minmax(168px,1fr);padding:0 var(--pad);z-index:5;background:#101415}
+header{border-bottom:1px solid var(--rule)}
+.logo,.actions,.transport,.settings,.tabs,.unit,.part,.proofbar{display:flex;align-items:center}
+.logo{font-size:19px;font-weight:600;letter-spacing:-.65px;gap:11px}
+.logo svg{height:35px;width:35px}
+.logo small{font-size:11px;letter-spacing:.4px;font-weight:600;margin-left:-5px;color:#c1cdcb;align-self:flex-start;padding-top:4px}
+.actions,.settings{justify-self:end;gap:6px}
+.tabs{padding:4px;background:#ffffff08;border:1px solid #ffffff17;border-radius:10px;gap:3px}
+.tabs button{color:var(--muted);padding:0 18px;height:32px;letter-spacing:.45px;font-size:13px;font-weight:500}
+.tabs button[aria-pressed=true]{background:#2a3133;color:var(--ink);box-shadow:0 1px 4px #0003}
+.tabs svg{height:17px;width:17px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse 58% 110% at 50% 44%,#364044 0,#242d30 47%,#192022 78%,#161b1d 100%);isolation:isolate;touch-action:none;outline:none}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 95px 20px #11171822;z-index:-1}
+#stage.proof{background:#15191c}
+#stage.proof:after{display:none}
+#surface{position:absolute;inset:0;cursor:grab;touch-action:none;overflow:hidden}
+#surface.move,#surface.move canvas{cursor:grabbing}
+#surface.pan{cursor:move}
+#model{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#stage.proof #model,#stage.proof #real{position:absolute;object-fit:fill;transform-origin:0 0}
+#leftClip,#rightClip{position:absolute;inset:0;overflow:hidden;pointer-events:none}.proof #leftClip{right:50%}.proof #rightClip{left:50%}#real{display:block;pointer-events:none}
+.ident{position:absolute;top:clamp(22px,4.2vh,56px);left:var(--pad);pointer-events:none}
+.unit{gap:9px;color:#b3c5c3;font:12px/1.4 var(--mono);letter-spacing:1.5px;white-space:nowrap}
+.unit:before{content:"";background:var(--teal);width:6px;height:6px;border-radius:100%}
+.ident h1{font-weight:520;font-size:clamp(22px,1.85vw,32px);letter-spacing:.07em;margin:10px 0 7px}
+.ident p{color:var(--muted);font-size:13px;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+#sparse{margin-top:13px;color:#cdd4ce;font-size:12px;line-height:1.5;letter-spacing:.02em}#sparse:before{content:"";display:inline-block;height:5px;width:5px;border-radius:50%;background:#dbbb85;margin-right:8px;vertical-align:2px}.hud{position:absolute;right:var(--pad);top:clamp(22px,4.2vh,56px);pointer-events:none;text-align:right;display:grid;grid-template-columns:auto 66px;row-gap:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;align-items:center}
+.hud b{color:#e0e9e7;font:14px/1.2 var(--mono)}
+.tools{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;padding:5px;gap:2px;border:1px solid #ffffff1e;background:#111617ad;border-radius:12px;backdrop-filter:blur(16px)}
+.tools button{width:38px;height:38px}
+.divider{height:1px;width:23px;background:var(--rule);margin:3px 0}
+#percent{font:12px/1.2 var(--mono);color:#c7d2d0;padding:3px 0;cursor:default}
+#hint{position:absolute;bottom:26px;left:var(--pad);display:flex;gap:10px;align-items:center;color:#c0cccb;font-size:12px;letter-spacing:.04em;pointer-events:none}
+#hint svg{color:#becac9;width:19px}
+#ring{position:absolute;right:calc(var(--pad) - 8px);bottom:16px;width:110px;height:83px;color:#b9c7c5;border-radius:18px}
+#ring svg{width:100%;height:100%;stroke-width:1}
+#ring:hover{background:#ffffff04}
+#ring text{fill:#b0bebc;stroke:none;font:10px var(--mono)}
+#ring .track{stroke:#afbfbe76;stroke-width:1.2}
+#ring .bulb{fill:var(--teal);stroke:var(--ground);stroke-width:1.5}
+#proofHead{position:absolute;inset:0;pointer-events:none}
+#proofHead:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:var(--rule)}
+.tag{position:absolute;top:24px;display:flex;align-items:center;gap:9px;left:var(--pad);color:#cbd5d3;background:#15191ce3;border-radius:6px;padding:6px 9px;font-size:13px;letter-spacing:.04em}
+.tag:last-child{left:calc(50% + var(--pad));color:var(--teal)}
+.tag svg{width:17px;height:17px}
+footer{border-top:1px solid var(--rule);grid-template-columns:minmax(190px,1fr) minmax(260px,950px) minmax(190px,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.transport{gap:14px}
+#play{background:var(--ink);color:#101415;height:43px;width:43px;flex:none;border-radius:50%}
+#play:hover{background:#c6f4ed}
+#play svg{width:18px;height:18px;fill:currentColor}
+#toggleLabel{white-space:nowrap;font-size:14px;letter-spacing:.045em}
+#rate{color:var(--muted);font:13px var(--mono);height:29px;padding:0 6px;min-width:34px}
+#rate:hover{color:white}
+.scrub{width:100%;height:72px;position:relative;cursor:ew-resize;touch-action:none;display:flex;align-items:center}
+#ticks{height:65px;width:100%;display:block}
+#reset{padding:0 12px;height:40px;font-size:13px;gap:8px}
+#reset svg{height:17px;width:17px}
+#points{padding:0 12px;height:40px;font-size:13px}
+#points svg{height:19px;width:19px}
+.vline{height:19px;width:1px;background:var(--rule);margin:0 3px}
+.proofbar{grid-column:1/-1;width:100%;justify-content:space-between;gap:16px}
+.part{gap:10px}
+.part .icon{border:1px solid var(--rule);width:36px;height:36px}
+#choices{font-size:14px;padding:8px 10px;background:#1d2426;color:var(--ink);border-radius:6px;border:1px solid var(--rule);max-width:260px}
+#choices option{background:#1b2022;color:#e5eeed}
+#frameInfo{color:var(--muted);font-size:13px}
+#frameCount{font:14px var(--mono);color:#bbc7c6;margin-left:8px}
+#msg{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#101415e8;padding:10px 17px;border:1px solid var(--rule);border-radius:8px;pointer-events:none;font-size:13px;max-width:90%}
+#cover{z-index:9;position:fixed;inset:0;display:grid;place-items:center;background:#141a1c}
+#cover > div{width:min(80%,322px);text-align:center;line-height:1.6}
+#cover svg{width:52px;height:52px;margin-bottom:20px}
+#progress{height:2px;width:100%;margin:22px 0 12px;background:#ffffff17}
+#progress b{display:block;height:100%;width:4%;background:var(--teal);transition:width .35s}
+#loadText{color:#b8c6c5;font-size:13px;user-select:text}
+#loaderName{font-size:19px;font-weight:500}
+dialog{color:var(--ink);background:#1c2325;border:1px solid #455052;border-radius:17px;width:min(92%,490px);max-height:90dvh;padding:29px;box-shadow:0 30px 90px #0005;overflow:auto;user-select:text}
+dialog::backdrop{background:#090d0fb0;backdrop-filter:blur(5px)}
+dialog h2{font-size:20px;font-weight:500;letter-spacing:.03em;padding-bottom:13px}
+dialog h3{font-size:14px;font-weight:550;color:#e7f1f0;margin:20px 0 6px}
+dialog p,dialog li{font-size:13px;line-height:1.85;color:#bfcbca}
+dialog ul{padding:0 0 0 1.25em;margin:6px 0}
+dialog .icon{position:absolute;right:14px;top:14px}
+dialog .note{padding-top:14px;border-top:1px solid var(--rule);margin-top:19px;font:12px/1.8 var(--mono);color:var(--teal)}
+@media(max-width:940px){
+:root{--pad:22px}
+footer{grid-template-columns:158px minmax(0,1fr) 118px}.transport{gap:8px}
+.settings button span,.settings .vline{display:none}
+#points,#reset{padding:0;width:40px}
+#frameInfo{display:none}
+}
+@media(max-width:680px){
+:root{--pad:15px}
+body{grid-template-rows:57px minmax(0,1fr) 107px}
+header{grid-template-columns:1fr auto 1fr}
+.logo{font-size:0;gap:0}
+.logo small,.actions .vline,#save,#hint,.hud,.part #frameCount,#ring{display:none}
+.logo svg{width:32px;height:32px}
+.actions{gap:0;margin-right:-7px}
+.icon{width:33px;height:38px}
+.icon svg{width:18px;height:18px}
+.tabs{padding:3px}
+.tabs button{height:29px;gap:4px;font-size:12px;padding:0 10px}
+.tabs button svg{display:none}
+.ident{top:16px}
+.ident .unit{font-size:10px;gap:6px}
+.ident h1{font-size:15px;margin:5px 0}
+.ident p{font-size:11px}
+.ident .number,#sparse{display:none}
+.tools{padding:3px;right:11px}
+.tools button{width:32px;height:32px}
+#percent{font-size:11px}
+.tag,.tag:last-child{top:10px;font-size:11px;margin-left:-8px;padding:4px 6px}
+.proof .tools{right:9px;top:auto;bottom:15px;transform:none;flex-direction:row}
+.proof .tools .divider{width:1px;height:17px;margin:0}
+footer{grid-template-columns:1fr 1fr;grid-template-rows:54px 44px}
+.scrub{grid-column:1/-1;grid-row:1;height:52px}
+#ticks{height:53px}
+.transport{grid-row:2;gap:10px}
+#play{width:35px;height:35px}
+.settings{grid-row:2}
+#points,#reset{padding:0 10px}
+.proofbar{grid-row:1/3;flex-direction:column;gap:5px;align-self:center;justify-content:center}
+#frameInfo{display:block;font-size:11px;order:1}
+.proofbar > .part:last-child{display:none}
+.part{gap:6px}
+#choices{font-size:13px;max-width:210px}
+}
+@media(max-height:570px){
+body{grid-template-rows:48px minmax(0,1fr) 60px}
+#ring,#hint,.hud,.ident p{display:none}
+.transport{gap:6px}#toggleLabel{font-size:13px}footer{grid-template-columns:148px minmax(0,1fr) 110px;grid-template-rows:60px}
+.transport,.scrub,.settings{grid-row:1;grid-column:auto}
+#ticks,.scrub{height:58px}
+.ident{top:16px}
+#play{width:36px;height:36px}
+.proofbar{grid-row:1;flex-direction:row}
+#frameInfo{display:none}
+}
+@media(max-width:520px) and (max-height:570px){#toggleLabel,.ident,.settings .vline{display:none}footer{grid-template-columns:84px minmax(0,1fr) 82px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><g fill="none" stroke-width="1.7" stroke="currentColor"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(40 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-40 20 20)"/></g><circle fill="#96e3d4" cx="20" cy="20" r="3.1"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M9 5.7a7.2 7.2 0 0 1 10.2 7.7M17.5 16.4A7.2 7.2 0 0 1 4.8 11"/><path d="M20.6 7c4.3 2.2-1.3 6.4-7.7 8s-11.2 1.4-11.5-1S5 9.6 10 8"/><circle cx="12" cy="7.5" r="1.8"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20M6 15l2-2 3 3M15 11l3-3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="compress" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.5 2c-1.6 1.3-1.8 1.2-1.8 2.7M12 17h.01"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M5 7h2.2L9 4h6l1.8 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3.9 6.2v5.2h5.2"/><path d="M4.4 10.4A8 8 0 1 1 6.1 17"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="6" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="19" cy="18" r="1.6"/></g></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M7 4.4v15.2l12-7.6Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6.5 5h3v14h-3zM14.5 5h3v14h-3z"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header>
+<div class="logo"><svg><use href="#logo"/></svg>LightStage<small>3D</small></div>
+<nav class="tabs" aria-label="观察方式">
+<button id="free" aria-pressed="true"><svg><use href="#orbit"/></svg>自由观察</button>
+<button id="match" aria-pressed="false"><svg><use href="#split"/></svg>实拍对照</button>
+</nav>
+<div class="actions">
+<button class="icon" id="save" aria-label="保存模型画面" title="保存模型画面为 PNG"><svg><use href="#camera"/></svg></button>
+<button class="icon" id="info" aria-label="操作与模型说明" title="操作与模型说明"><svg><use href="#helpIcon"/></svg></button>
+<span class="vline"></span>
+<button class="icon" id="screen" aria-label="全屏" title="全屏 F"><svg><use href="#expand"/></svg></button>
+</div>
+</header>
+<main id="stage">
+<div id="surface" aria-label="模型视窗，拖动旋转，滚轮缩放，双击复位" tabindex="0">
+<div id="leftClip" hidden><img id="real" alt="真实视频中的产品裁剪" draggable="false" hidden></div>
+<div id="rightClip"><canvas id="model" aria-label="高斯泼溅三维模型"></canvas></div>
+</div>
+<div class="ident" id="subject"><div class="unit" id="kind">3DGS</div><h1>驱蚊花露水</h1><p>190 mL<span class="number" id="count"></span></p><div id="sparse" hidden>附近实拍较少</div></div>
+<div class="hud" id="hud"><span>方位</span><b id="az">0.0°</b><span>俯角</span><b id="el">0.0°</b></div>
+<div id="proofHead" hidden><div class="tag"><svg class="ico"><use href="#camera"/></svg>实拍帧</div><div class="tag"><svg class="ico"><use href="#orbit"/></svg>模型渲染</div></div>
+<div class="tools">
+<button id="zin" class="icon" aria-label="放大" title="放大 +"><svg><use href="#plus"/></svg></button>
+<span id="percent">100%</span>
+<button id="zout" class="icon" aria-label="缩小" title="缩小 −"><svg><use href="#minus"/></svg></button>
+<span class="divider"></span>
+<button id="fitView" class="icon" aria-label="适应窗口" title="适应窗口"><svg><use href="#fit"/></svg></button>
+</div>
+<div id="hint"><svg class="ico"><use href="#mouse"/></svg><span id="hintText">拖动旋转　滚轮缩放　右键平移</span></div>
+<button id="ring" title="在环上点击，切换观察方位" aria-label="切换观察方位">
+<svg viewBox="0 0 110 83"><text x="55" y="11" text-anchor="middle">180°</text><ellipse class="track" cx="55" cy="41" rx="44" ry="22"/>
+<path stroke="#a7b9b9aa" d="M55 16v6M55 60v6M8 41h6M96 41h6"/><g stroke="#d3e2e1" stroke-width="1.3"><path d="M49 46V30q6-3 12 0v16q-6 3-12 0Z M52 28v-5h6v5M49 30q6 3 12 0"/></g>
+<path id="sight" stroke="#96e3d480" stroke-dasharray="2 3"/><circle id="eye" class="bulb" cx="55" cy="63" r="4.3"/>
+<text x="55" y="78" text-anchor="middle">0°</text></svg>
+</button>
+<div role="status" id="msg" hidden></div>
+</main>
+<footer>
+<div class="transport" id="transport">
+<button id="play" aria-label="自动环绕" title="自动环绕，空格"><svg><use href="#triangle"/></svg></button><span id="toggleLabel">自动环绕</span>
+<button id="rate" title="切换环绕速度" aria-label="切换环绕速度">1×</button>
+</div>
+<div id="scrub" class="scrub" tabindex="0" role="slider" aria-label="环绕角度" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><canvas id="ticks"></canvas></div>
+<div class="settings" id="settings">
+<button id="points" aria-pressed="false" title="高斯中心抽样 P" aria-label="查看高斯中心"><svg><use href="#cloud"/></svg><span>点位</span></button>
+<span class="vline"></span>
+<button id="reset" title="复位 R" aria-label="复位"><svg><use href="#resetIcon"/></svg><span>复位</span></button>
+</div>
+<div class="proofbar" id="proofbar" hidden>
+<div class="part">
+<button id="prev" class="icon" title="上一帧" aria-label="上一帧"><svg><use href="#left"/></svg></button>
+<select id="choices" aria-label="选择实拍视角"></select>
+<button id="next" class="icon" title="下一帧" aria-label="下一帧"><svg><use href="#right"/></svg></button>
+<span id="frameCount"></span></div>
+<div id="frameInfo"></div>
+<div class="part"><button id="proofFit" class="icon" title="对照复位" aria-label="对照复位"><svg><use href="#resetIcon"/></svg></button></div>
+</div>
+</footer>
+<dialog id="guide" aria-labelledby="about">
+<button id="close" class="icon" aria-label="关闭"><svg><use href="#x"/></svg></button>
+<h2 id="about">观察这只瓶子</h2>
+<p id="details"></p>
+<h3>怎么操作</h3>
+<ul><li>拖动环绕，滚轮或双指缩放，右键或按住 Shift 拖动平移。双击恢复初始视角。</li><li>按空格暂停或继续环绕。方向键微调，按 P 查看抽样的高斯中心，按 R 复位，按 F 全屏。</li><li>实拍对照中，左边为去掉背景的验证帧，右边为相同相机下的实时模型。两侧可以同步缩放和平移。</li></ul>
+<h3>哪些地方还不确定</h3>
+<p>真实视频里的高光、透明瓶内的背景和吸管折射都参与了外观拟合。放大时可能看见颗粒、重影或局部漂移。拍摄时椅子遮住了部分角度，底面也缺乏观察。模型采用近似截面，未测量实际尺寸，不能据此验证液体内部结构或重新布光。</p>
+<p class="note" id="version"></p>
+</dialog>
+<div id="cover"><div><svg><use href="#logo"/></svg><div id="loaderName">LightStage 3D</div><div id="progress"><b id="bar"></b></div><div role="status" id="loadText">正在读取离线模型…</div></div></div>
+<noscript>请启用 JavaScript 后用桌面浏览器打开。</noscript>
+<!--__ASSETS__-->
+<script>
+const CFG=/*__CONFIG__*/;
+/*__splat.js__*/
+/*__view.js__*/
+</script>
+</body>
+</html>

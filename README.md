@@ -1,13 +1,25 @@
-# LightStage 3D · A 拍摄助手
+# LightStage 3D · 产品拍摄与三维建模
 
-先上传一两张同一件产品的照片，助手会检查画质和角度，提示最值得补拍的视图。满足当前建模输入要求后即可停止拍摄，把选中的照片交给 B 模块试建模。
+拍摄助手检查角度与画质，建模工作台从照片或视频选帧生成可旋转的网格。另附一个用多帧实拍单独拟合的花露水样品，可以离线旋转、切换到光学模型打灯。
 
 | 目录 | 用途 |
 | --- | --- |
 | [LightStage-A](LightStage-A/) | A 模块源码、离线页面、拍摄规则、测试和训练脚本 |
-| [exports](exports/) | 本次导出的交接包、照片和清单，供 B 模块联调 |
+| [LightStage-B](LightStage-B/) | B 模块的安装、照片建模、视频选帧、A 包导入和模型导出 |
+| [花露水离线演示](LightStage-B/demo/) | 360° 实拍 3DGS、光学对照、三组灯光参数与可编辑的 Blender 场景 |
+| [exports](exports/) | 仓库原有的 Blender 合成样例，供 A 和 B 联调 |
 
-## 在电脑上试用
+## 第一次打开
+
+请下载当前分支的完整 ZIP 并解压，或用 Git 克隆当前分支。GitHub 的文件页面只显示源码。**只看花露水**时直接用 Edge 或 Chrome 打开 `LightStage-B/demo/index.html`，保留旁边的 `assets` 目录。无需下载模型权重。点击「对照光学模型」后可以移动主灯，点击「载入参数」可选择 `demo/lighting` 下的 JSON。
+
+**换成新物品**时先读 [B 的安装和许可说明](LightStage-B/README.md)，在支持 CUDA 的 Windows 电脑上安装 uv，运行 `LightStage-B/Setup.cmd`，以后双击 `LightStage-B/Start.cmd`。可直接添加正面等照片，或暂停视频指定视角。也可点「导入 A 包」，打开下方的合成 ZIP，选「通用物品」，依次点「检测主体」「开始建模」「旋转检查模型」。
+
+预训练模型负责新物品的网格初模。当前的 3DGS 展示只对应花露水这个样品。另一件物品需重新采集和拟合高斯。请把自己的实拍素材、交接 ZIP、权重和任务输出留在本机。
+
+![固定相机，依次调整主灯方向和颜色的网页光学对照](LightStage-B/demo/lighting/OpticalLights.png)
+
+## 在电脑上试用拍摄助手
 
 1. 下载并解压完整仓库，打开 [LightStage-A/index.html](LightStage-A/index.html)。请保留旁边的 `capture` 文件夹。
 2. 在示例中查看正面照片，再点击「模拟补拍侧面」。看到「可以开始试建模」后即可导出。
