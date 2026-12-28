@@ -1,0 +1,101 @@
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+  <g id="iris"><g fill="currentColor" id="petal"><path d="M20.8 1a19 19 0 0 1 15.2 8.8L28 23.7Z"/></g><use href="#petal" transform="rotate(60 20 20)"/><use href="#petal" transform="rotate(120 20 20)"/><use href="#petal" transform="rotate(180 20 20)"/><use href="#petal" transform="rotate(240 20 20)"/><use href="#petal" transform="rotate(300 20 20)"/></g>
+  <path id="forward" d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+</defs></svg>
+<div id="lobby" tabindex="-1" role="main" aria-label="LightStage 虚拟摄影棚">
+ <div class="homeBar">
+   <button class="mast" data-go="cover" aria-label="LightStage 3D 首页"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg><span>LightStage<sup>3D</sup></span></button>
+   <div class="destinations" role="navigation" aria-label="影棚导航">
+     <button data-go="cover" aria-current="location">首页</button>
+     <button data-go="collection">成片展廊</button>
+     <button data-go="projects">我的项目</button>
+   </div>
+   <button class="enter" id="enterStudio">进入工作台<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+   <div class="readout" aria-hidden="true"></div>
+ </div>
+ <div id="cover" data-light="0" role="region" aria-label="开场展示">
+   <div class="scenery" aria-hidden="true"></div>
+   <div class="negative" aria-hidden="true"></div>
+   <h1>
+    <span class="sr">LightStage 3D</span>
+    <svg class="wordmark" viewBox="0 0 790 118" preserveAspectRatio="none" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+      <defs>
+       <path id="letterG" d="M82 44H50V31Q50 22 42 22T33 31V87Q33 96 42 96T51 87V75H41V54H83V116H65L62 106Q55 118 34 118Q1 118 1 83V37Q1 0 42 0Q82 0 82 36Z"/>
+       <path id="letterT" d="M0 2H74V27H53V116H21V27H0Z"/>
+      </defs>
+      <path d="M0 2H32V91H66V116H0ZM72 2H104V116H72Z"/>
+      <use href="#letterG" x="110"/>
+      <path d="M199 2H231V45H251V2H283V116H251V71H231V116H199Z"/>
+      <use href="#letterT" x="289"/>
+      <path d="M450 40H419V30Q419 21 410 21Q402 21 402 30Q402 38 414 44L430 52Q451 62 451 82Q451 118 409 118Q369 118 369 86V77H401V87Q401 97 410 97Q419 97 419 87Q419 80 407 74L389 65Q370 56 370 35Q370 0 411 0Q450 0 450 32Z"/>
+      <use href="#letterT" x="457"/>
+      <path d="M532 116L553 2H608L628 116H595L592 96H568L565 116ZM571 75H589L580 21Z"/>
+      <use href="#letterG" x="633"/>
+      <path d="M722 2H790V26H754V47H787V70H754V92H790V116H722Z"/>
+    </svg>
+    <span class="subhead">虚拟产品摄影棚</span>
+   </h1>
+   <div class="artwork" role="img" aria-label="AMBRE 07 号香水开场海报">
+     <div class="shadow"></div><div class="mirror"></div><div class="sample"></div>
+   </div>
+   <div class="opening">
+     <p>为商品布光、构图，拍出一整套广告大片。</p>
+     <div class="openActions">
+       <button class="paper" id="useLight" data-look="0" title="将展示的布光应用到当前场景，可撤销">使用此布光<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+       <button class="outline" data-import><i data-i="FolderOpen"></i>打开场景</button>
+     </div>
+   </div>
+   <div class="coverFoot">
+     <button class="explore" data-go="collection"><span><svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></span>向下探索</button>
+     <div class="lightSet" role="group" aria-label="切换开场布光">
+       <div class="lightInfo" aria-live="polite"><span id="lightLabel">琥珀暮光</span><small><b id="lightNumber">01</b> / 03</small></div>
+       <button id="prevLight" class="turn" aria-label="上一种布光"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+       <button id="nextLight" class="turn" aria-label="下一种布光"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+     </div>
+   </div>
+ </div>
+ <div id="collection" role="region" aria-labelledby="collectionTitle">
+   <div class="pinned">
+     <div id="washes" aria-hidden="true"></div>
+     <div class="collectionCopy">
+       <div class="kicker"><span></span>AMBRE N° 07 &nbsp; / &nbsp; SELECTED WORKS</div>
+       <h2 id="collectionTitle">成片展廊</h2>
+       <div id="printList" role="group" aria-label="选择成片"></div>
+       <div class="printActions">
+         <button class="paper" id="editPrint" title="将样片载入工作台，可撤销">编辑这张样片<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+         <button class="inlineHome" data-go="projects">我的项目 <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+       </div>
+     </div>
+     <div class="proof">
+       <div id="photoStack">
+         <img alt="云雾白布光下的正面方形主图" src="@art(print0)">
+         <img alt="冰川蓝调布光下的竖版海报" src="@art(print1)">
+         <img alt="玫瑰砂岩布光的留白广告横幅" src="@art(print2)">
+         <img alt="琥珀暮光下的瓶身特写" src="@art(print3)">
+       </div>
+       <div class="caption" aria-live="polite"><span id="printDescription"></span><span id="printDimensions"></span></div>
+     </div>
+     <div class="ruler" aria-hidden="true"></div>
+   </div>
+ </div>
+ <div id="projects" role="region" aria-labelledby="projectHeading">
+   <div class="shelfHeader">
+     <div><div class="kicker"><span></span>MY STUDIO</div><h2 id="projectHeading">我的项目</h2></div>
+     <button class="outline" data-import><i data-i="FolderOpen"></i>打开场景<span>文件</span></button>
+   </div>
+   <div class="resume">
+     <button id="latest" aria-label="打开当前场景"><canvas></canvas></button>
+     <div class="resumeCopy">
+       <div class="kicker">当前场景</div>
+       <h3 id="resumeName"></h3><div id="resumeSize"></div>
+       <div class="openActions">
+          <button class="paper" id="resume">继续创作<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+          <button class="outline" id="homePack"><i data-i="Images"></i>一键套图</button>
+       </div>
+     </div>
+   </div>
+   <div class="takesHeading">收藏方案 <span id="takeTotal"></span></div>
+   <div id="homeTakes"></div>
+   <div class="colophon"><span>LightStage 3D <b> / </b> 虚拟摄影棚</span><button class="inlineHome" data-go="cover">回到顶部 <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button></div>
+ </div>
+</div>

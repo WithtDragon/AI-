@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>LightStage 3D · 虚拟摄影棚 0.4</title>
+<style>/*STYLE*/</style>
+</head>
+<body class="inLobby">
+<!--ICONS-->
+<!--HOME-->
+<header id="studioBar" hidden>
+  <button id="backHome" class="brand" aria-label="返回影棚首页" title="返回影棚首页"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#iris"/></svg><span>LightStage</span><b>3D</b></button>
+  <div class="project">
+    <button id="project" aria-expanded="false"><i data-i="FolderOpen"></i><span id="projectName"></span><i data-i="ChevronDown"></i></button>
+    <div class="popup" id="menu" hidden>
+      <button id="rename"><i data-i="PencilLine"></i>重命名项目</button>
+      <button id="open"><i data-i="FolderOpen"></i>打开场景文件</button>
+      <button id="save"><i data-i="Save"></i>保存场景文件<kbd>Ctrl S</kbd></button>
+      <button id="fresh"><i data-i="RotateCcw"></i>恢复初始场景</button>
+    </div>
+    <input type="file" hidden id="file" accept=".json,application/json">
+  </div>
+  <div class="history"><button class="ic" id="undo" title="撤销 · Ctrl Z"><i data-i="Undo2"></i></button><button class="ic" id="redo" title="重做 · Ctrl Y"><i data-i="Redo2"></i></button></div>
+  <div class="spacer"></div>
+  <span id="disk" class="muted"></span>
+  <button id="saveTop" class="secondary" title="下载可重新打开的场景参数文件"><i data-i="Save"></i><span>保存场景</span></button>
+  <button id="pack" class="secondary" title="生成主图、海报、横幅和特写"><i data-i="Images"></i><span>一键套图</span></button>
+  <button class="primary" id="export"><i data-i="Download"></i>导出成片</button>
+</header>
+<main id="studioMain" hidden>
+  <aside id="left">
+    <div class="leftContent">
+      <section>
+        <h2><i data-i="Layers"></i>场景对象</h2>
+        <button id="model" aria-expanded="true"><i data-i="ChevronDown"></i><canvas id="modelIcon" width="80" height="88"></canvas><span>AMBRE <small>N° 07</small></span></button>
+        <div id="parts"></div>
+      </section>
+      <section><h2><i data-i="Sun"></i>棚内灯光<span id="lampCount"></span></h2><div id="lights"></div></section>
+      <section id="setup"></section>
+    </div>
+    <section id="levels">
+      <h2>曝光直方图<button id="channel" title="切换 RGB 和亮度直方图">RGB</button></h2>
+      <canvas id="histogram" width="440" height="128" aria-label="预览图像的像素分布"></canvas>
+      <div id="levelInfo" title="阈值为亮度不超过 3 或不低于 252 的不透明像素占比"><span id="shadows"></span><span id="whites"></span></div>
+    </section>
+    <section id="takes">
+      <h2><i data-i="Images"></i>方案对比<button class="ic" title="对调当前方案和快照" id="swap"><i data-i="ArrowLeftRight"></i></button></h2>
+      <div class="takeRow"><button id="snap"><i data-i="CopyPlus"></i>存为快照</button><button id="compare" title="对比快照与当前画面 · V"><i data-i="SplitSquareHorizontal"></i>对比</button></div>
+    </section>
+    <button id="help"><i data-i="CircleHelp"></i>操作指南<kbd>?</kbd></button>
+  </aside>
+  <div id="center">
+    <nav>
+      <div class="status"><b></b><span id="status" role="status">准备预览</span></div>
+      <span id="resolution"></span>
+      <div class="spacer"></div>
+      <button id="fit" title="保留当前角度，自动居中并调整商品大小 · C"><i data-i="Crosshair"></i><span>自动构图</span></button>
+      <button id="cameraHint" title="相机属性"><i data-i="Camera"></i><span></span></button>
+      <label class="aspect" title="画幅比例"><i data-i="Scan"></i><select id="ratio" aria-label="画幅比例"><option>4:3</option><option>3:4</option><option>1:1</option><option>16:9</option><option>9:16</option><option>3:2</option><option>2:3</option></select><i data-i="ChevronDown"></i></label>
+      <button class="ic" title="三分构图线与 5% 安全区 · G" id="grid"><i data-i="Grid3X3"></i></button>
+      <button class="ic" title="专注预览 · F" id="focus"><i data-i="Maximize"></i></button>
+    </nav>
+    <div id="stage">
+      <div id="gate">
+      <div id="frame"><canvas id="mainView" aria-label="香水三维场景，拖动旋转相机，滚轮缩放"></canvas><canvas id="reference" hidden></canvas><div class="guide" hidden><div class="safeInset"></div></div><div id="split" hidden><b>快照</b><b>当前</b><div><i data-i="MoveHorizontal"></i></div></div></div>
+      </div>
+      <div id="compositionAlert" hidden><span role="status"></span><button id="rescue">重新构图</button></div>
+      <div id="tools">
+      <button id="orbit" class="ic active" title="旋转视角 · 1"><i data-i="Orbit"></i></button>
+      <button id="pan" class="ic" title="平移构图 · 2"><i data-i="Hand"></i></button>
+      <span class="line"></span>
+      <button id="minus" class="ic" title="缩小"><i data-i="Minus"></i></button><button id="percentage" title="恢复 100%"></button><button id="plus" class="ic" title="放大"><i data-i="Plus"></i></button>
+      <span class="line"></span>
+      <button id="resetView" class="ic" title="相机复位 · R"><i data-i="Focus"></i></button>
+      <button id="lock" class="ic" title="锁定机位 · L"></button>
+      </div>
+    </div>
+    <div id="looks">
+      <div class="stripTitle">
+        <button data-tray="look" class="current"><i data-i="Layers"></i>影棚预设</button>
+        <button data-tray="shot"><i data-i="Camera"></i>构图机位</button>
+        <button data-tray="saved"><i data-i="GalleryHorizontalEnd"></i>我的方案</button>
+        <div class="spacer"></div>
+        <button id="keep" title="将当前灯光、材质和机位一起保存在本机"><i data-i="Plus"></i>收藏方案</button>
+      </div>
+      <div id="strip"></div>
+      <div id="shots" hidden></div>
+      <div id="saved" hidden></div>
+    </div>
+  </div>
+  <aside id="right"><div id="inspector"></div></aside>
+</main>
+<div id="message" role="status" hidden></div>
+<dialog id="modal"><div id="dialogContent"></div></dialog>
+<script>/*SCENE*/</script>
+<script id="optics">/*OPTICS*/</script>
+<script>/*OTHER*/</script>
+</body>
+</html>

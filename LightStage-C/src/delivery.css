@@ -1,0 +1,55 @@
+/* Viewfinder and composition controls */
+#frame canvas{object-fit:contain}
+#fit{height:28px;border-radius:6px;color:#f3c68c;gap:6px;padding:0 8px}
+#fit:hover{background:#e7b56916;color:#ffdeaa}
+#fit .ico{width:16px;height:16px}
+#grid{position:relative}
+.safeInset{position:absolute;inset:5%;border:1px dashed #ffffff90;box-shadow:0 0 0 3000px #0d0f1120}
+#compositionAlert{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;max-width:96%;gap:9px;white-space:nowrap;font-size:12px;line-height:26px;border-radius:7px;background:#161310ec;backdrop-filter:blur(10px);padding:3px 12px;color:#ffdaab;border:1px solid #ffca812b;box-shadow:0 2px 8px #0003}
+#compositionAlert button,.proofNote button{font-size:12px;line-height:1;height:26px;padding:0 7px;color:var(--gold);background:#ffc27714}
+.placements{gap:5px}.placements button{padding-inline:2px;font-size:12px}
+.placements [aria-pressed=true]{background:#fcbc6819;color:var(--gold);border-color:#c18d51}
+.sizing{margin-top:13px;color:#c6c7cc}
+.sizing select,.packSettings select{border:1px solid #3c3e43;background:#131518;color:#e2e4eb;height:30px;padding:0 8px;border-radius:6px}
+#occupancy{font-size:11px;letter-spacing:0;flex:1;text-align:right}
+#looks #shots canvas{object-fit:contain;background:#0e1013}
+#proof+.proofNote{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-4px 0 13px;font-size:12px;min-height:25px;color:var(--gold)}
+#proof+.proofNote.ok{color:#a0c5b3}
+#proof+.proofNote.empty,.body #packNote.error{color:#ffc28a}
+/* Contact sheet */
+#pack{color:#f5c68d;border-color:#64523c;background:#ffc57907}
+#pack:hover{background:#ffc57915;color:#ffdfb4}
+dialog.batchModal{width:min(910px,94vw);background:#1b1d20}
+.batchModal .modalHead,.batchModal .foot{padding:15px 23px}
+.batchModal .foot{position:sticky;bottom:0;z-index:3;background:#1b1d20f7;backdrop-filter:blur(9px)}
+.batchModal .body{padding:15px 23px 19px}
+.packIntro{margin:0 0 16px}
+#contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.packCard{position:relative;border-radius:10px;border:1px solid #3c3f43;background:#24262a;overflow:hidden;min-width:0}
+.packCard:has(input:checked){border-color:#ac804f;box-shadow:0 0 0 1px #c78c4014}
+.packCard:hover{border-color:#dbb782}
+.packCard label{display:block;position:relative;cursor:pointer}
+.packCard .miniPhoto{display:flex;position:relative;align-items:center;justify-content:center;background:#101114;width:100%;height:clamp(148px,23vh,238px);border-bottom:1px solid #ffffff09}
+.packCard input{position:absolute;left:9px;top:9px;z-index:1;cursor:pointer;margin:0;width:17px;height:17px;accent-color:var(--gold);filter:drop-shadow(0 1px 2px #0005)}
+.packCard .miniPhoto b{position:absolute;top:8px;right:8px;letter-spacing:.5px;color:#f2f1ef;border-radius:5px;background:#0009;padding:1px 7px;font:11px/1.8 "Segoe UI",sans-serif}
+.packCard canvas{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .16s}
+.packCard canvas.alpha{background:repeating-conic-gradient(#3e4046 0% 25%,#2f3135 0% 50%) center/15px 15px}
+.packCard label:has(:not(:checked)[type=checkbox]) canvas{opacity:.38}
+.packCard strong,.packCard small{display:block;margin:10px 11px 0;font-weight:550;font-size:14px}
+.packCard small{margin-top:3px;font-size:11.5px;color:#aaaeb6;font-weight:400}
+.packCard.empty small{color:#ffb682}
+.packInfo{display:flex;align-items:center;justify-content:space-between;margin:9px 10px 7px 11px;padding-top:5px;border-top:1px solid #393b42}
+.packInfo span{color:#acb1bb;font:11px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.packInfo button{height:26px;font-size:11px;gap:4px;padding:0 4px;color:var(--gold)}
+.packInfo .ico{width:12px;height:12px}
+.packSettings{margin-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.packSettings label{display:flex;gap:11px;align-items:center;color:#c5c7ce}
+.packSettings label select{min-width:105px}
+#packNote{margin-top:13px;font-size:12px;color:#a2a5af}
+#pack:focus-visible,#fit:focus-visible{outline:2px solid #ffd59e}
+@media (max-width:1220px){#disk,#resolution{display:none}.placements button{font-size:11px}}
+@media (max-width:965px){#fit span{display:none}#fit{width:30px}#pack{padding:0 9px}#contact{grid-template-columns:repeat(2,minmax(0,1fr))}.packCard .miniPhoto{height:145px}dialog.batchModal{width:min(580px,94vw)}.packSettings label{flex:1;justify-content:space-between}.packSettings label select{min-width:100px}}
+@media (max-width:780px){#pack{height:32px;margin-right:0}#pack span{display:none}.packSettings{gap:10px}.packSettings label{font-size:12px;justify-content:space-between;min-width:100%}.batchModal .body{padding:12px 14px 15px}.batchModal .modalHead,.batchModal .foot{padding:12px 14px}.packIntro{font-size:12px;margin-bottom:12px}#contact{gap:8px}.packCard strong{font-size:13px;margin:8px 8px 0}.packCard small{margin:3px 8px 0;font-size:11px}.packInfo{margin:5px 6px;padding-top:3px}.packCard .miniPhoto{height:clamp(102px,17vh,145px)}.packSettings{margin-top:14px}.packSettings label select{min-width:145px}#packNote{font-size:11px}.packCard input{width:16px;height:16px}.packInfo span{font-size:10px}.placements button{font-size:10px;letter-spacing:-.2px}.sizing select{height:26px;min-width:62px}.sizing{margin-top:8px}.row #occupancy{font-size:10px}#compositionAlert{font-size:11px}}
+@media(max-width:420px){#pack{width:29px;padding:0}header{gap:4px}#projectName{max-width:18vw}.history .ic{width:24px}#fit{width:26px}#export{gap:4px;padding-inline:9px}#compositionAlert{padding-inline:7px}.placements{display:flex;flex-wrap:wrap}.placements button{flex-basis:46%;font-size:11px}}
+@media(max-width:350px){#project .ico{display:none}#export{font-size:12px;padding:0 6px}.packInfo button .ico{display:none}.packInfo span{font-size:9px}.packCard small{font-size:10px}.packCard .miniPhoto b{font-size:9px;padding-inline:4px}}
+@media(min-width:360px) and (max-width:780px){#pack{width:auto;padding:0 7px;font-size:12px}#pack .ico{display:none}#pack span{display:inline}}
