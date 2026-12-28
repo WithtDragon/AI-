@@ -1,0 +1,65 @@
+{
+  "schema": "lightstage.studio/1",
+  "name": "AMBRE",
+  "width": 1600,
+  "height": 1200,
+  "transparent": false,
+  "camera": {
+    "yaw": 16,
+    "pitch": 7,
+    "focal": 70,
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0
+  },
+  "lights": [
+    {
+      "id": "key",
+      "color": "#ffe6bd",
+      "power": 85,
+      "azimuth": -48,
+      "elevation": 35,
+      "size": 110,
+      "on": true
+    },
+    {
+      "id": "fill",
+      "color": "#ffe6bd",
+      "power": 85,
+      "azimuth": 34,
+      "elevation": 35,
+      "size": 110,
+      "on": true
+    },
+    {
+      "id": "rim",
+      "color": "#ffe6bd",
+      "power": 85,
+      "azimuth": 159,
+      "elevation": 35,
+      "size": 110,
+      "on": true
+    }
+  ],
+  "parts": {
+    "glass": true,
+    "cap": true,
+    "liquid": true,
+    "label": true
+  },
+  "material": {
+    "liquid": "#b45112",
+    "cap": "#1c1918",
+    "roughness": 0.16
+  },
+  "environment": {
+    "top": "#251913",
+    "bottom": "#a9764c",
+    "floor": "#372114",
+    "glow": "#f4c68d",
+    "brightness": 1,
+    "reflection": 0.38,
+    "glowX": 0.33
+  },
+  "exposure": 0
+}
