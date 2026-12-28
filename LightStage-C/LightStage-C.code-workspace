@@ -1,0 +1,206 @@
+{
+  "folders": [
+    {
+      "name": "LightStage-C · 虚拟摄影棚",
+      "path": "."
+    },
+    {
+      "name": "LightStage-A · 拍摄助手",
+      "path": "../LightStage-A"
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.exclude": {
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "**/index.html": true,
+      "**/renders/**": true,
+      "**/demo/assets/**": true,
+      "**/work/tgs/**": true,
+      "**/work/auto3d/vendor/**": true,
+      "**/work/auto3d/models/**": true,
+      "**/dist/**": true,
+      "**/.verification/**": true
+    },
+    "editor.rulers": [
+      110
+    ],
+    "editor.wordWrap": "on",
+    "workbench.editor.enablePreview": false
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "ABC · 构建桌面整合版",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "desktop/build.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "ABC · 运行桌面整合版",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "desktop/build.cjs",
+          "--run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 构建离线工作台",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 场景与渲染测试",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/scene.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 构图与画幅测试",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/framing.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 套图打包测试",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/archive.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 校验 Blender 示例参数",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "backend/render.py",
+          "backend/example.scene.json",
+          "--check"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "C · 构建并预览（Windows）",
+        "type": "process",
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "Start-Process -FilePath (Resolve-Path -LiteralPath './index.html').Path"
+        ],
+        "dependsOn": "C · 构建离线工作台",
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "A · 拍摄规则",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "../LightStage-A/check.mjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "B · 交接与样品（需 B）",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "../LightStage-B/check_team.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "ABC · 建模消息测试（需 B）",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/pipeline_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "ABC · 轮廓草模",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/quick.cjs"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:LightStage-C · 虚拟摄影棚}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      }
+    ]
+  }
+}

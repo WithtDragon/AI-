@@ -1,0 +1,29 @@
+# 个人导出与本地测试
+/renders/
+/check.html
+/check-*.html
+*.blend1
+*.blend2
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
+/dist/
+/desktop/sdk/
+*.pdb
+
+# 浏览器验证配置、本机密钥和临时文件
+.verification/
+.env
+.env.*
+*.log
+
+# 网页构建产物、桌面程序和本地交付包
+/index.html
+/outputs/
+/work/
+/exports/
+*.dll
+*.exe
+*.zip
