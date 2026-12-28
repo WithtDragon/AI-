@@ -1,0 +1,59 @@
+dialog.lsProjects{
+ --lpDim:#b4b3b9;--lpBorder:#37383d;--lpGold:#ffcb8c;
+ width:min(435px,95vw);max-height:92vh;padding:0;border:1px solid #444448;border-radius:15px;
+ background:#1a1b1e;color:#f5f3f1;box-shadow:0 24px 85px #0009;overflow:hidden;
+ font:14px/1.55 var(--ls-font,"Segoe UI"),"Microsoft YaHei UI",sans-serif
+}
+dialog.lsProjects::backdrop{background:#08090bc2;backdrop-filter:blur(10px)}
+dialog.lsProjects>div{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;max-height:calc(92vh - 2px)}
+.lsProjects .lpHeader,.lsProjects .lpFoot,.lsProjects .lpMeta{display:flex;align-items:center;gap:10px}
+.lsProjects .lpHeader{padding:13px 18px 13px 24px;border-bottom:1px solid var(--lpBorder)}
+.lsProjects h2,.lsProjects h3{font-size:18px;line-height:1.4;font-weight:600;color:#faf5ee;margin:0}
+.lsProjects .lpCount{color:var(--lpGold);font-variant-numeric:tabular-nums;font-size:13px}
+.lsProjects .lpExit{height:32px;width:32px;font-size:22px;color:var(--lpDim);margin-left:auto}
+.lsProjects .lpBody{padding:22px 24px;min-height:0;overflow:auto}
+.lsProjects label{display:block;margin-bottom:9px;font-size:13px}
+.lsProjects #lsProjectName{
+ width:100%;font-size:15px;height:42px;border-radius:7px;background:#101113;color:#f9f8f7;
+ border:1px solid #45454a;padding:0 12px;outline-offset:1px;margin-bottom:12px
+}
+.lsProjects p{font-size:13px;line-height:1.7;color:var(--lpDim);margin:0}
+.lsProjects .lpFoot{justify-content:end;background:#17181b;padding:14px 24px;border-top:1px solid var(--lpBorder)}
+.lsProjects .lpFoot p{margin-right:auto}
+.lsProjects button.primary{background:var(--lpGold);color:#24180b}
+.lsProjects button.primary:hover:enabled{background:#ffdaa5}
+.lsProjects .lpState:not(:empty){padding:10px 24px;color:var(--lpGold);background:#2a241e;font-size:13px;overflow-wrap:anywhere}
+.lsProjects .lpState.error:not(:empty){color:#ffb297;background:#39231e}
+#lsProjectLibrary{width:min(1040px,94vw)}
+#lsProjectLibrary .lpGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#lsProjectLibrary .lpGrid>div:not(.lpEmpty){background:#232427;border:1px solid var(--lpBorder);border-radius:10px;overflow:hidden}
+#lsProjectLibrary .lpGrid>div:has([data-project-open]:hover){border-color:#c49e73}
+#lsProjectLibrary [data-project-open]{
+ display:block;width:100%;height:auto;padding:0;overflow:hidden;text-align:left;color:#f1f1f3;border-radius:0;
+ outline-offset:-3px
+}
+#lsProjectLibrary [data-project-open] img{display:block;width:100%;height:clamp(92px,18vh,180px);object-fit:contain;background:#0e0f10}
+#lsProjectLibrary [data-project-open] b{
+ display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;
+ font-size:14px;line-height:1.4;font-weight:600;padding:11px 12px 1px
+}
+#lsProjectLibrary .lpMeta{justify-content:space-between;padding:0 5px 6px 12px;color:var(--lpDim);gap:4px}
+#lsProjectLibrary .lpMeta small{font-size:12px;font-variant-numeric:tabular-nums}
+#lsProjectLibrary [data-project-delete]{padding:0 6px;color:var(--lpDim);font-size:12px;height:30px}
+#lsProjectLibrary [data-project-delete]:hover,#lsProjectLibrary #lsProjectRemove{color:#ffb39a;border-color:#a46a58;background:#382621}
+#lsProjectLibrary #lsProjectRemove:hover{background:#603e34}
+#lsProjectLibrary .lpEmpty,#lsProjectLibrary .lpCheck{grid-column:1/-1;text-align:center;padding:clamp(24px,8vh,80px) 8px}
+#lsProjectLibrary .lpCheck h3{overflow-wrap:anywhere}
+#lsProjectLibrary :is(.lpEmpty,.lpCheck) p{margin:10px 0 24px}
+#lsProjectLibrary :is(.lpEmpty,.lpCheck) button+button{margin-left:12px}
+@media(max-width:870px){#lsProjectLibrary .lpGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:630px){
+ #lsProjectLibrary .lpBody{padding:14px 17px}
+ #lsProjectLibrary .lpGrid{gap:9px}
+ #lsProjectLibrary [data-project-open] img{height:15vh}
+ #lsProjectLibrary .lpFoot,#lsProjectLibrary .lpHeader{padding-block:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] dialog.lsProjects[open]{animation:lpIn .21s ease-out}
+ @keyframes lpIn{from{opacity:.4;transform:translateY(8px)}}
+}

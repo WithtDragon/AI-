@@ -1,0 +1,71 @@
+<!--BRAND-->
+<div id="lobby" class="desktop" data-starting tabindex="-1" role="main" aria-label="LightStage 启动中心">
+ <button id="railToggle" type="button" aria-controls="launchRail" aria-expanded="true" aria-label="收起侧栏" aria-keyshortcuts="Control+B" title="收起侧栏 · Ctrl+B">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/><path class="railArrow" d="m16.5 9-3 3 3 3"/></svg>
+ </button>
+ <div class="rail" id="launchRail">
+  <div class="deskBrand"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg>LightStage<sup>3D</sup></div>
+  <div class="railScroll">
+  <div class="fileActions">
+   <button id="launchFlow" title="回到照片采集，保留本次素材"><i data-i="Camera"></i>照片采集</button>
+   <button id="openMesh" title="导入已有的 GLB 商品模型，直接进入影棚"><i data-i="Box"></i>导入模型<small>GLB</small></button>
+   <button id="openProject" title="读取已有的样瓶场景或花露水参数 JSON"><i data-i="FolderOpen"></i>打开场景<kbd>Ctrl O</kbd></button>
+  </div>
+  <div class="views" role="navigation" aria-label="启动中心">
+   <button data-page="start" aria-current="page" title="返回首页"><i data-i="Home"></i>首页</button>
+   <button id="localProjects" title="继续本机保存的商品模型、布光和背景"><i data-i="FolderOpen"></i>最近项目</button>
+   <button id="homeCoach" title="描述拍摄要求，让小光推荐机位、灯光和背景"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg>摄影助理<small>本机</small></button>
+   <button id="homeTemplates" title="浏览五种可试用的布光与背景方案"><i data-i="Layers"></i>摄影模板</button>
+   <button id="examplesToggle" aria-expanded="false" aria-controls="examplesList"><i data-i="Images"></i>样瓶与案例<i data-i="ChevronRight"></i></button>
+   <div id="examplesList" hidden>
+    <button id="newProject" title="新建一个 AMBRE 样瓶场景"><i data-i="Plus"></i>新建样瓶<kbd>Ctrl N</kbd></button>
+    <button data-page="plans" title="AMBRE 样瓶的自动草稿和收藏方案"><i data-i="GalleryHorizontalEnd"></i>样瓶方案</button>
+    <button data-page="prints" title="查看并编辑四张成片示例"><i data-i="Images"></i>样片库</button>
+    <button id="launchB" title="打开花露水实拍重建演示"><i data-i="Orbit"></i>花露水样品<small>3DGS</small></button>
+   </div>
+  </div>
+  </div>
+  <button id="showHelp"><i data-i="CircleHelp"></i>操作指南<kbd>F1</kbd></button>
+  <div class="railFoot"><i data-i="HardDrive"></i>本机工作区 <span>v0.15.0</span></div>
+ </div>
+ <div class="deskPage" id="start">
+  <!--COVER-->
+  <div id="reelDock" role="group" aria-label="首页放映控制">
+   <button id="reelPause" aria-label="暂停放映"><i data-i="Pause"></i></button>
+   <button id="reelPrev" aria-label="上一幕" title="上一幕"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+   <div class="reelName"><small id="reelCount">01 / 05</small><span id="reelTitle">互动影棚</span></div>
+   <button id="reelNext" aria-label="下一幕" title="下一幕"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+   <div id="reelTrack" role="group" aria-label="切换互动影棚或样片"></div>
+   <button id="currentProject" title="继续当前样瓶，保留原有布光"><i data-i="FolderOpen"></i><span>继续样瓶</span><b></b><svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+  </div>
+ </div>
+ <div class="deskPage" id="prints" hidden>
+  <div class="deskHeading"><h2>样片库</h2><span>AMBRE &nbsp; / &nbsp; N° 07</span></div>
+  <div id="proofArea">
+   <div id="lightbox">
+    <img src="@art(print0)" alt="方形主图"><img src="@art(print1)" alt="竖版海报"><img src="@art(print2)" alt="广告横幅"><img src="@art(print3)" alt="瓶身特写">
+    <button id="previousPrint" class="turn" aria-label="上一张"><svg class="arrow back" viewBox="0 0 24 24"><use href="#forward"/></svg></button>
+    <button id="nextPrint" class="turn" aria-label="下一张"><svg class="arrow" viewBox="0 0 24 24"><use href="#forward"/></svg></button>
+   </div>
+   <div class="proofInfo" aria-live="polite">
+    <div class="kicker" id="proofIndex"></div><h3 id="proofTitle"></h3><p id="proofNote"></p>
+    <dl><dt>布光</dt><dd id="proofLight"></dd><dt>画幅</dt><dd id="proofRatio"></dd><dt>输出</dt><dd id="proofSize"></dd></dl>
+    <button class="paper" id="editPrint"><i data-i="SlidersHorizontal"></i>编辑样片</button>
+    <small>滚轮或 ← → 切换样片</small>
+   </div>
+  </div>
+  <div class="film"></div>
+ </div>
+ <div class="deskPage" id="plans" hidden>
+  <div class="deskHeading"><h2>样瓶方案</h2><span>AMBRE &nbsp; / &nbsp; N° 07</span></div>
+  <div class="workspaceDraft">
+   <button id="draft" aria-label="打开当前场景"><canvas></canvas></button>
+   <div><div class="kicker">样瓶草稿</div><h3 id="draftName"></h3><p id="draftSize"></p>
+   <div class="openActions"><button class="paper" id="resume">继续编辑</button><button class="outline" id="homePack"><i data-i="Images"></i>一键套图</button></div></div>
+  </div>
+  <div class="launchHead">本机收藏 <span id="takeTotal"></span></div><div id="homeTakes"></div>
+ </div>
+</div>
+<!--SAMPLE-->
+<!--FLOW-->
+<!--COACH-->

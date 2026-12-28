@@ -1,0 +1,90 @@
+.lsMesh{height:100%;width:100%;min-width:0;min-height:0;display:grid;grid-template-columns:clamp(170px,16vw,244px) minmax(0,1fr) clamp(248px,22vw,334px);grid-template-rows:minmax(0,1fr);background:#101113;color:#f0f0f2;font:13px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;user-select:none}
+.lsMesh .mxRail,.lsMesh .mxRight{background:#1a1b1e;min-height:0;min-width:0;--gapX:clamp(14px,1.4vw,24px)}
+.lsMesh .mxRail,.lsMesh .mxPanel{overflow-y:auto;padding:20px var(--gapX)}
+.lsMesh .mxRail{border-right:1px solid #303135}
+.lsMesh .mxRight{display:grid;grid-template-rows:minmax(0,1fr) auto;border-left:1px solid #303135}
+.lsMesh h3{font-size:14px;margin:0 0 15px;font-weight:600}
+.lsMesh h3:before{content:"";display:inline-block;width:3px;height:13px;border-radius:2px;background:#ffc079;margin-right:9px;vertical-align:-1px}
+.lsMesh button{color:#c8c8ce;height:32px}
+.lsMesh button:hover:enabled{background:#303136;color:#fff}
+.lsMesh button[aria-pressed=true]{background:#393026;color:#ffc079}
+.lsMesh .mxStyles{display:grid;gap:6px}
+.lsMesh .mxStyles button{height:52px;padding:6px 9px;justify-content:flex-start;gap:12px}
+.lsMesh .mxStyles i{width:50px;height:36px;border-radius:5px;background:radial-gradient(ellipse at 65% 47%,var(--glow),transparent 76%),linear-gradient(var(--from),var(--to));box-shadow:inset 0 0 0 1px #ffffff0a}
+.lsMesh .mxStyles button[aria-pressed=true]:after{content:"";width:6px;height:6px;margin-left:auto;border-radius:50%;background:#ffc079}
+.lsMesh .mxPanel h3:not(:first-child),.lsMesh .mxMeta{margin-top:22px;padding-top:20px;border-top:1px solid #323338}
+.lsMesh .mxMeta{color:#bdbec5;line-height:1.9;font-size:12px}
+.lsMesh .mxMeta h3{color:#f0f0f2;margin-bottom:10px}
+.lsMesh .mxMeta b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:13px;color:#e2e1e0;font-weight:500}
+.lsMesh .mxMeta button{margin-top:11px;border:1px solid #404047;width:100%}
+.lsMesh .mxMeta p{color:#a7a8b0;margin-top:14px}
+.lsMesh .mxCenter{min-width:0;min-height:0;display:grid;grid-template-rows:46px minmax(0,1fr) 48px;padding-inline:20px}
+.lsMesh .mxBar{display:flex;align-items:center;gap:18px;color:#a7a8b0;font-size:12px;white-space:nowrap}
+.lsMesh .mxBar span:first-child{color:#c3d6ca}
+.lsMesh .mxBar span:first-child:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#83ccad}
+.lsMesh .mxBar button{font-size:12px;margin-left:auto}
+.lsMesh .mxFoot{justify-content:center}
+.lsMesh .mxFoot button{margin-left:0}
+.lsMesh .mxGate{position:relative;min-width:0;min-height:0;display:grid;place-items:center;grid-template:100% / 100%;overflow:hidden}
+.lsMesh [data-m=aim],.lsMesh .mxAim{display:none}
+#meshRoom[data-mode=pro] .mxBar [data-m=aim]{display:inline-flex}
+#meshRoom[data-mode=pro] .mxBar [data-m=grid]{margin-left:0}
+#meshRoom[data-mode=pro] .mxBar:not(.mxFoot){gap:9px}
+#meshRoom[data-mode=pro] .mxBar [data-m=status]{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#meshRoom[data-mode=pro] .mxBar button{flex:none;padding-inline:10px}
+#meshRoom[data-mode=pro] .mxAim:not([hidden]){
+ display:grid;justify-items:center;gap:1px;position:absolute;top:8px;left:8px;padding:7px;
+ width:clamp(80px,8vw,105px);border:1px solid #fff2;border-radius:10px;pointer-events:none;
+ color:#f1ede8;background:#161619d9;box-shadow:0 2px 12px #0003;font-size:12px;line-height:1.35;
+ font-variant-numeric:tabular-nums;white-space:nowrap
+}
+#meshRoom[data-mode=pro] .mxAim.mxAimRight{left:auto;right:8px}
+.lsMesh .mxAim svg{display:block;width:100%;height:auto;color:#d2cbc2}
+.lsMesh .mxAim [data-m=bearing]{color:#ffcc8e}
+.lsMesh .mxDarkLamp [data-m=azimuth]{opacity:.32}
+@media(max-height:650px),(max-width:1020px){
+ #meshRoom[data-mode=pro] .mxAim:not([hidden]){top:4px;padding:5px;width:70px;font-size:11px}
+ #meshRoom[data-mode=pro] .mxBar:not(.mxFoot){gap:6px}
+ #meshRoom[data-mode=pro] .mxBar button{padding-inline:6px}
+}
+.lsMesh .mxMat{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 10px 30px #0005}
+.lsMesh .mxMat>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.lsMesh .mxMat>canvas:active{cursor:grabbing}
+.lsMesh .mxGrid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffffff98 1px,transparent 1px),linear-gradient(#ffffff98 1px,transparent 1px);background-size:33.33333% 33.33333%;mix-blend-mode:difference}
+.lsMesh .mxViews{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:3px;background:#121316;border-radius:7px}
+.lsMesh .mxViews button{font-size:12px;height:30px;padding:0}
+.lsMesh .mxPanel label{display:flex;align-items:center;flex-wrap:wrap;color:#cdced4;margin-top:15px;gap:6px}
+.lsMesh .mxPanel output{margin-left:auto;font:13px Consolas,monospace;color:#e7e5e5}
+.lsMesh .mxPanel input{display:block;flex-basis:100%;width:100%;height:16px;margin:0;appearance:none;cursor:pointer;background:linear-gradient(90deg,#ffc079 var(--pct),#404248 var(--pct)) center/100% 3px no-repeat}
+.lsMesh .mxPanel input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#ffc079}
+.lsMesh .mxOutput{padding:16px var(--gapX) 20px;border-top:1px solid #38393f}
+.lsMesh .mxOutput>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lsMesh .mxOutput label{font-size:12px;color:#bebec4}
+.lsMesh .mxOutput select{display:block;border:1px solid #414248;border-radius:6px;background:#121316;width:100%;height:31px;padding:0 8px;margin-top:6px;color:#efeff1;font-size:13px}
+.lsMesh .mxOutput .primary{width:100%;background:#ffc079;color:#281b0e;height:38px;margin-top:14px}
+.lsMesh .mxOutput .primary:hover:enabled{background:#ffd39e;color:#1c140d}
+.lsMesh .mxOutput .mxSave{align-items:end}
+.lsMesh .mxOutput .mxSave button{height:38px;padding:0 5px;font-size:13px}
+.lsMesh .mxBasics{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+.lsMesh .mxBasics button{position:relative;height:auto;display:grid;grid-template-columns:1fr;gap:5px;padding:5px;font-size:12px}
+.lsMesh .mxBasics button i{width:100%;height:30px}
+.lsMesh .mxBasics button[aria-pressed=true]::after{position:absolute;top:9px;right:9px;box-shadow:0 0 0 2px #101113a6}
+.lsMesh .mxArtTitle{padding-top:16px;border-top:1px solid #333438;margin-top:16px;margin-bottom:10px}
+.lsMesh .mxThemes{gap:3px}
+.lsMesh .mxThemes button{height:38px;padding:4px 7px;gap:10px;font-size:13px}
+.lsMesh .mxThemes button i{width:33px;height:25px}
+.lsMesh .mxFine{margin-top:16px;border-top:1px solid #37383d}
+.lsMesh .mxFine summary{padding-top:14px;cursor:pointer;font-weight:500;color:#ecebed}
+.lsMesh .mxFine summary::marker{color:#ffc079}
+.lsMesh .mxFine p{color:#aaa9af;font-size:12px;line-height:1.65;margin:12px 0 0}
+@media(max-height:740px){
+ .lsMesh .mxRail,.lsMesh .mxPanel{padding-block:14px}
+ .lsMesh .mxPanel h3:not(:first-child),.lsMesh .mxMeta{margin-top:14px;padding-top:13px}
+ .lsMesh .mxThemes button{height:34px}
+ .lsMesh .mxArtTitle{padding-top:12px;margin-top:12px}
+ .lsMesh h3{margin-bottom:10px}
+ .lsMesh .mxPanel label{margin-top:10px;gap:3px}
+ .lsMesh .mxOutput{padding-block:10px 14px}
+ .lsMesh .mxOutput .primary{margin-top:10px}
+ .lsMesh .mxCenter{grid-template-rows:40px minmax(0,1fr) 40px}
+}

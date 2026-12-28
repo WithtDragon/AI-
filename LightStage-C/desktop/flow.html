@@ -1,0 +1,69 @@
+<div id="flow" hidden role="main" aria-label="商品摄影">
+ <div id="steps">
+  <button id="goLobby"><i data-i="Home"></i>启动中心</button>
+  <div class="walk" role="navigation" aria-label="摄影步骤">
+   <button data-step="0"><span>01</span>照片采集</button><i data-i="ChevronRight"></i>
+   <button data-step="1" disabled><span>02</span>三维建模</button><i data-i="ChevronRight"></i>
+   <button data-step="2" disabled><span>03</span>影棚出片</button>
+  </div>
+  <div class="io">
+    <button id="flowCoach">摄影助理</button>
+    <button id="zipIn"><i data-i="FolderOpen"></i>导入 A 包</button>
+    <button id="glbOut" hidden><i data-i="Save"></i>保存 GLB</button>
+    <button id="glbIn"><i data-i="Box"></i>打开 GLB</button>
+  </div>
+ </div>
+ <div id="captureHost"></div>
+ <div id="assembly" hidden>
+   <div class="flowStage">
+    <div class="stageMeta">
+      <div><span class="fm" id="assetID"></span><h2 id="flowTitle">确认拍摄视角</h2></div>
+      <div class="spacer"></div>
+      <button class="secondary" id="keepZip"><i data-i="Save"></i>保存 A 包</button>
+    </div>
+    <div id="filmViews"></div>
+    <div class="checkLine"><i data-i="BadgeCheck"></i><span id="sourceNote"></span></div>
+   </div>
+   <div class="buildPane">
+     <div class="buildBody">
+      <div id="normalBuild">
+       <h3>建模方式</h3>
+       <button class="method" id="gpuBuild"><i data-i="Boxes"></i><span><b>混元三维重建</b><small>Hunyuan3D-2mv · CUDA</small></span><i data-i="Check"></i></button>
+       <button class="method" id="cpuBuild"><i data-i="Layers"></i><span><b>轮廓草模</b><small>本机快速预览 · 无需 CUDA</small></span><i data-i="Check"></i></button>
+       <p id="gpuState"></p>
+       <div id="sideChoice">
+         <h3>侧面方向</h3>
+         <select id="chooseSide" aria-label="侧面方向">
+          <option value="">请选择拍摄时的方向</option>
+          <option value="left">左侧</option><option value="right">右侧</option><option value="skip">不使用侧面</option>
+         </select>
+         <p>以正面为起点，人向左绕拍为左侧，向右绕拍为右侧。</p>
+       </div>
+       <div id="gpuOpts" hidden>
+        <h3>混元选项</h3>
+        <label>物品类型<select id="flowMode"><option value="auto">通用物品</option><option value="bottle">直身透明喷雾瓶</option></select></label>
+        <label>建模质量<select id="flowQuality"><option value="normal">标准</option><option value="fine">精细</option></select></label>
+       </div>
+       <h3>输出说明</h3>
+       <p id="buildNote"></p>
+      </div>
+      <div id="maskBuild" hidden><h3>检查分割图</h3><p id="maskNote"></p><p>保留正面，取消勾选轮廓错误的视角。确认后任务会在本机运行，请等到完成。</p></div>
+     </div>
+     <div class="buildAction">
+       <button id="makeModel" class="primary">生成草模并出片<i data-i="ChevronRight"></i></button>
+       <button id="undoMasks" hidden>取消并重新选择</button>
+     </div>
+   </div>
+ </div>
+ <div id="meshRoom" hidden></div>
+ <div id="flowBusy" hidden role="status">
+   <div class="lightSpinner"></div>
+   <div id="stageStrip" hidden></div>
+   <b id="busyTitle"></b><span id="busyDesc"></span>
+   <ol id="stageTimeline" hidden aria-label="建模阶段"></ol>
+ </div>
+ <div id="flowError" hidden role="alert"><span></span><button aria-label="关闭提示"><i data-i="X"></i></button></div>
+ <input id="inputZip" type="file" accept=".zip" hidden>
+ <input id="inputGLB" type="file" accept=".glb" hidden>
+ <template id="captureData">@capture</template>
+</div>

@@ -1,0 +1,150 @@
+/* Scoped full-viewport proofing room. All controls are native inputs and buttons. */
+dialog#resultRoom{
+ --padR:clamp(14px,1.64vw,28px);--rrLine:#353538;--rrMuted:#afaeb3;--rrAccent:#ffca8b;
+ width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;overflow:hidden;
+ background:#111214;color:#f4f1ee;font:14px/1.5 var(--ls-font,"Segoe UI"),"Microsoft YaHei UI",sans-serif;
+ font-variant-numeric:tabular-nums;user-select:none;box-shadow:none
+}
+#resultRoom::backdrop{background:#101113;backdrop-filter:none}
+#resultRoom[open]{display:grid;grid-template-rows:clamp(54px,7.5vh,74px) minmax(0,1fr)}
+#resultRoom button{font-size:13px;color:#dddcdd}
+#resultRoom button:enabled:hover{background:#ffffff10;color:white}
+#resultRoom button:focus-visible,#resultRoom input:focus-visible,#resultRoom select:focus-visible{outline:2px solid var(--rrAccent);outline-offset:-2px}
+#resultRoom .rrTop,#resultRoom .rrTools,#resultRoom .rrStripTop,#resultRoom .rrLabel,
+#resultRoom #rrQueue>div,#resultRoom .rrEdge,#resultRoom #rrFormats>div{display:flex;align-items:center;gap:12px}
+#resultRoom .rrTop{padding:0 var(--padR);gap:18px;background:#1a1b1e;border-bottom:1px solid var(--rrLine)}
+#resultRoom #rrBack{margin-left:-9px}
+#rrBack svg{stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none;width:19px;height:19px}
+#resultRoom #rrTitle{font-size:17px;line-height:1.2;margin:0;padding-left:18px;border-left:1px solid #fff3;letter-spacing:.03em}
+#resultRoom .rrTabs{
+ display:flex;position:absolute;left:50%;transform:translateX(-50%);gap:2px;background:#101113;
+ padding:3px;border:1px solid #333539;border-radius:9px
+}
+#resultRoom .rrTabs button{min-width:clamp(86px,8vw,124px);height:30px;color:#bbbcc2;font-weight:500}
+#resultRoom .rrTabs button[aria-pressed=true]{background:#393027;color:#ffd199}
+#resultRoom #rrFile{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:23vw;font-size:13px;color:var(--rrMuted)}
+#resultRoom .rrBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,23vw,358px);min-height:0}
+#resultRoom .rrWorkspace{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;min-width:0;padding:0 var(--padR) var(--padR);
+ background:radial-gradient(ellipse at 50% 48%,#232328 0%,#111214 74%)
+}
+#resultRoom .rrTools{height:clamp(48px,7.7vh,70px)}
+#resultRoom #rrFocus,#resultRoom .rrStripTop b,#resultRoom #rrState{font-weight:600}
+#resultRoom #rrFocus{max-width:25%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resultRoom #rrDims,#resultRoom #rrHint{color:var(--rrMuted);font-size:12px}
+#resultRoom .rrTools label{margin-left:auto;display:flex;align-items:center;gap:11px;color:var(--rrMuted);font-size:13px}
+#resultRoom .rrTools label,#resultRoom #rrReview{flex:none;white-space:nowrap}
+#resultRoom #rrReview{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;height:33px;padding:0 11px;
+ color:var(--rrAccent);background:#34291f;border:1px solid #865f38;border-radius:7px
+}
+#resultRoom #rrReview:enabled:hover,#resultRoom #rrReviewUndo:enabled:hover{background:#4d3825;color:#ffe1b6}
+#resultRoom #rrReview svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#resultRoom #rrReview:disabled,#resultRoom #rrReviewUndo:disabled{opacity:.5;cursor:default}
+#resultRoom select{height:33px;min-width:140px;background:#25262a;border:1px solid #3a3b41;color:#f2eeea;padding:0 9px;border-radius:6px;font-size:13px}
+#resultRoom .rrStage{position:relative;min-height:0;min-width:0;background:#0e0f11;border:1px solid #2a2b2d;border-radius:11px}
+#resultRoom .rrGate,#resultRoom #rrGrid{position:absolute;inset:clamp(10px,1.8vh,25px)}
+#resultRoom .rrGate{display:grid;place-items:center}
+#resultRoom #rrSheet{position:relative;isolation:isolate;overflow:hidden;background:#202125;box-shadow:0 7px 28px #0005}
+#rrSheet img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#rrSheet #rrBefore{clip-path:inset(0 calc(100% - var(--splitAt)) 0 0);background:#242529}
+#rrSheet>span{
+ position:absolute;top:11px;left:11px;padding:4px 9px;border-radius:5px;line-height:1.5;
+ background:#111216b8;color:#fff9ee;font-size:12px;letter-spacing:.04em;backdrop-filter:blur(8px);pointer-events:none
+}
+#rrSheet .rrRightTag{left:auto;right:11px}
+#rrSheet .rrDivider{position:absolute;top:0;bottom:0;left:var(--splitAt);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #0008}
+#rrSheet .rrDivider i{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;
+ border-radius:50%;background:#fff8ee;color:#2e2721;box-shadow:0 2px 12px #0004;font:20px/1 "Segoe UI",sans-serif;letter-spacing:-.055em;
+ white-space:nowrap
+}
+#resultRoom #rrSplit{
+ appearance:none;position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;margin:0;padding:0;
+ cursor:ew-resize;background:transparent;touch-action:none;border:0
+}
+#resultRoom #rrSplit::-webkit-slider-thumb{appearance:none;background:transparent;width:1px;height:100%}
+#resultRoom #rrWait{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:8px 15px;background:#262628;
+ border:1px solid #ffffff1c;border-radius:8px;color:#f6debf;font-size:13px;text-align:center;pointer-events:none
+}
+#resultRoom #rrGrid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:9px}
+#resultRoom #rrGrid button,#resultRoom #rrPlans button{
+ min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;gap:0;
+ color:#c8c8ca;background:#1d1e21;border:1px solid #333438;border-radius:8px;padding:0;overflow:hidden
+}
+#resultRoom #rrGrid button:hover,#resultRoom #rrPlans button:hover{border-color:#e4ded091}
+#resultRoom #rrGrid img,#resultRoom #rrPlans img{width:100%;height:100%;min-height:0;min-width:0;display:block;object-fit:contain;background:#0c0d0e}
+#resultRoom #rrGrid button span,#resultRoom #rrPlans button span{padding:4px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#resultRoom #rrGrid button[aria-pressed=true],#resultRoom #rrPlans button[aria-pressed=true]{
+ border-color:var(--rrAccent);background:#3b3024;color:var(--rrAccent)
+}
+#resultRoom .rrStripTop{height:clamp(37px,6vh,52px)}
+#resultRoom .rrStripTop button,#resultRoom .rrLabel button{margin-left:auto;flex:none;color:var(--rrAccent);font-size:12px;padding:0 6px}
+#resultRoom .rrStripTop b{white-space:nowrap}
+#resultRoom #rrHint,#resultRoom #rrFormats button span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resultRoom #rrFormats button small{flex:none}
+#resultRoom #rrReviewUndo{height:28px;margin-left:0;border:1px solid #906944;background:#33291f;border-radius:6px}
+#resultRoom[data-reviewed="1"] #rrHint{color:var(--rrAccent)}
+#resultRoom #rrPlans{display:flex;gap:clamp(6px,1vw,16px);height:clamp(83px,15vh,162px);min-width:0}
+#resultRoom #rrPlans>div{flex:1;min-width:0;position:relative}
+#resultRoom input[type=checkbox]{
+ appearance:auto;margin:0;width:16px;height:16px;accent-color:var(--rrAccent);cursor:pointer;flex:none
+}
+#resultRoom #rrPlans input{position:absolute;left:7px;top:7px;box-shadow:0 0 0 2px #14151875;border-radius:4px}
+#resultRoom .rrSide{background:#1a1b1e;border-left:1px solid var(--rrLine);display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0}
+#resultRoom .rrSettings{overflow:auto;min-height:0;padding:var(--padR)}
+#resultRoom .rrLabel h3{font-size:15px;font-weight:600;margin:0;letter-spacing:.025em}
+#resultRoom .rrLabel>span{margin-left:auto;letter-spacing:.12em;color:var(--rrAccent);font-size:12px}
+#resultRoom .rrEdge{font-size:13px;color:#c7c6c8;padding:17px 0 20px;margin-bottom:12px;border-bottom:1px solid var(--rrLine)}
+#rrSize{margin-left:auto}
+#rrFormats{display:grid;gap:4px;margin-top:9px}
+#resultRoom #rrFormats>div{gap:9px;justify-content:space-between}
+#resultRoom #rrFormats button{justify-content:space-between;flex:1;min-width:0;height:clamp(32px,5.4vh,46px);padding:0 8px}
+#resultRoom #rrFormats button small{font-size:12px;color:var(--rrMuted)}
+#resultRoom #rrFormats button[aria-pressed=true]{background:#3b3127;color:#ffcf98}
+#resultRoom #rrFormats button[aria-pressed=true] small{color:#ecd2b3}
+#rrNote{font-size:12px;line-height:1.7;color:var(--rrMuted);margin:14px 0}
+#resultRoom .rrFooter{padding:clamp(12px,2.2vh,23px) var(--padR);background:#18191b;border-top:1px solid var(--rrLine);display:grid;gap:8px}
+#rrQueue{display:grid;gap:4px;margin-bottom:6px}
+#rrQueue small{line-height:1.6;font-size:12px;color:var(--rrMuted)}
+#rrTotal{color:var(--rrAccent);margin-left:auto}
+#rrQueue progress{height:5px;accent-color:var(--rrAccent);width:100%;border-radius:5px;overflow:hidden}
+#resultRoom .rrFooter button{width:100%;height:clamp(35px,5.4vh,49px);font-size:14px}
+#resultRoom .rrFooter button.primary{background:var(--rrAccent);color:#211910;font-weight:600}
+#resultRoom .rrFooter button.primary:hover:enabled{background:#ffdaa8}
+@media(max-height:665px){
+ #resultRoom .rrEdge{padding:8px 0 10px;margin-bottom:5px}
+ #resultRoom .rrSettings{padding-block:11px}
+ #resultRoom #rrFormats{margin-top:4px;gap:1px}
+ #resultRoom .rrFooter{padding-block:11px;gap:6px}
+ #rrQueue{margin:0}
+ #rrNote{margin:8px 0}
+ #resultRoom #rrPlans{height:86px}
+}
+@media(max-width:1030px){
+ #resultRoom .rrTop{gap:10px}
+ #resultRoom #rrTitle{font-size:15px;padding-left:10px}
+ #resultRoom .rrTools,#resultRoom .rrStripTop{gap:8px}
+ #resultRoom #rrPlans button span{font-size:11.5px;padding-inline:2px}
+ #resultRoom #rrFormats button{font-size:12px}
+}
+@media(max-width:880px){
+ #resultRoom .rrTools label span{display:none}
+ #resultRoom .rrTools label select{min-width:0;width:135px}
+ #resultRoom #rrDims{display:none}
+ #resultRoom #rrReview{padding-inline:8px}
+ #resultRoom[data-reviewed="1"] .rrStripTop b{display:none}
+}
+@media(max-width:720px){
+ #resultRoom #rrTitle,#resultRoom #rrFile,#resultRoom #rrReview svg{display:none}
+ #resultRoom .rrTabs{position:static;transform:none;margin-left:auto}
+ #resultRoom .rrBody{grid-template-columns:minmax(0,1fr) 226px}
+ #resultRoom .rrWorkspace,#resultRoom .rrSettings,#resultRoom .rrFooter{padding-inline:8px}
+ #resultRoom .rrTools,#resultRoom .rrStripTop{gap:4px}
+ #resultRoom #rrFormats button{gap:2px;padding-inline:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] #resultRoom[open] .rrStage{animation:rrReveal .25s ease-out}
+ @keyframes rrReveal{from{opacity:.45}to{opacity:1}}
+}

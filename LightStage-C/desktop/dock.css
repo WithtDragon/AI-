@@ -1,0 +1,51 @@
+/* The transcript scrolls independently; keep the decision and composer visible. */
+#meshRoom[data-mode=smart] .adSmart{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+ container:adChat / size;min-width:0;min-height:0;overflow:hidden;
+ padding:14px;background:linear-gradient(157deg,#262320 0%,#1b1c1f 28%,#1a1b1e 70%)
+}
+.adCap,.adScene,.adWrite>div{display:flex;align-items:center;gap:8px}
+.adCap svg{width:23px;height:23px;color:#ffd399}
+.adCap b{font-size:14px;font-weight:600}
+.adCap #adStatus{margin-left:auto;font-size:11px;color:#aecfbe;letter-spacing:.05em}
+.adCap #adStatus:before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;vertical-align:2px;background:currentColor;border-radius:50%}
+.adSmart[data-preview="1"] #adStatus{color:#ffca89}
+.adScene{color:#f2d3ac;border-bottom:1px solid #ffffff15;padding:9px 0;font-size:12px;white-space:nowrap}
+.adScene #adDetails{margin:0 0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px/1.5 var(--ls-font)}
+#adMessages{min-height:0;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere;user-select:text;white-space:pre-line;font:13px/1.7 var(--ls-font);color:#e4e0db}
+#adMessages>*{margin:10px 0 6px}
+#adMessages .adRequest{margin-left:auto;width:fit-content;max-width:90%;color:#ffe1b7;background:#433529;padding:5px 9px;border-radius:9px 9px 2px 9px}
+#adMessages .adAnswer{padding:0 4px 0 9px;border-left:2px solid #c89764}
+.adWrite{display:grid;gap:9px;margin-top:9px;min-width:0}
+.adWrite>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#adIdeas{grid-template-columns:1.1fr 1fr 1.1fr}
+#meshRoom .adWrite button{border-radius:7px;min-height:26px;height:28px;padding:0 4px;margin:0;font-size:12px;border:1px solid #ffffff25}
+#meshRoom .adWrite #adFirst{border-color:#6b4f36;background:#352c22;color:#ffd094}
+#meshRoom .adWrite #adAccept{background:#ffcd91;color:#251a0f;border:none;font-weight:600}
+#meshRoom .adWrite #adQuery{padding:6px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+#meshRoom .adWrite #adText{font:13px/1.6 var(--ls-font);height:44px;min-height:0;scrollbar-width:thin;padding:2px 0 0 3px}
+#meshRoom .adWrite #adQuery button{height:27px;width:27px;font-size:17px;border-radius:50%;border:none}
+#meshRoom .adWrite button:hover:enabled{filter:brightness(1.12);border-color:#ffca88}
+@media(max-height:735px),(max-width:1150px){
+ #meshRoom[data-mode=smart] .adSmart{padding:9px 11px}
+ #meshRoom[data-mode=smart] .mxOutput{padding:9px 11px 11px}
+ #meshRoom[data-mode=smart] .mxOutput select{height:27px;margin-top:3px}
+ #meshRoom[data-mode=smart] .mxSave button{height:32px;margin-top:8px}
+}
+@container adChat (height < 280px){
+ .adScene{padding:5px 0}
+ .adWrite{margin-top:5px;gap:6px}
+ #meshRoom .adWrite #adText{height:27px}
+ #adMessages{font-size:12px;line-height:1.55}
+ #adMessages>*{margin-block:6px}
+}
+@container adChat (height < 218px){
+ .adScene{display:none}
+ #adMessages{grid-row:3}
+ #meshRoom .adWrite button{height:25px;min-height:23px}
+}
+@container adChat (height < 145px){
+ #adIdeas{display:none}
+ .adCap svg{width:16px;height:16px}
+ #meshRoom .adWrite #adQuery{padding:3px}
+}

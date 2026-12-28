@@ -1,0 +1,40 @@
+<div id="cover" data-light="0" data-frame="0" role="region" aria-label="互动影棚与样片放映">
+ <div class="scenery" aria-hidden="true"></div><div class="negative" aria-hidden="true"></div>
+ <canvas id="rays" aria-hidden="true"></canvas>
+ <div class="artwork" role="img" aria-label="AMBRE 07 香水瓶，移动指针或在瓶身上拖动以观察光影">
+   <div class="shadow"></div><div class="mirror"></div><div class="sample"></div>
+   <canvas id="amber3d" aria-hidden="true"></canvas>
+ </div>
+ <div id="reelArt" aria-hidden="true"></div>
+ <div class="heroWords">
+   <div class="kline"><i></i> 虚拟产品摄影棚</div>
+   <h1 aria-label="LightStage"><span>Light</span><em>Stage</em></h1>
+   <div class="reelStory" hidden>
+     <div class="shotTag">AMBRE N° 07 <i></i> <span id="shotCode"></span></div>
+     <h2 id="shotName"></h2>
+     <p id="shotNote"></p>
+   </div>
+   <div class="opening">
+    <p>照片采集　 /　三维建模　 /　影棚出片</p>
+    <div class="openActions">
+     <button class="paper" id="useLight">开始拍摄<svg class="arrow ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg></button>
+     <button class="outline" data-import>样瓶工作台</button>
+     <button class="outline" id="seePrints" hidden>查看样片<i data-i="ChevronRight"></i></button>
+    </div>
+   </div>
+ </div>
+ <div class="playback">
+   <button id="repeatIntro" aria-label="重播开场" title="重播开场"><i data-i="RotateCcw"></i></button>
+   <button id="motionSwitch" aria-pressed="true" title="切换动态效果"><i data-i="Pause"></i><span>动效开启</span></button>
+ </div>
+ <div class="coverFoot">
+  <div class="lightSet" role="group" aria-label="切换开场布光">
+   <div id="lightStops"><button aria-label="琥珀暮光" title="琥珀暮光"></button><button aria-label="冰川蓝调" title="冰川蓝调"></button><button aria-label="玫瑰砂岩" title="玫瑰砂岩"></button></div>
+   <div class="lightInfo" aria-live="polite"><small>布光</small><span id="lightLabel">琥珀暮光</span></div>
+  </div>
+  <span class="heroHint"><i data-i="MoveHorizontal"></i> <span>移动探索 · 滑动换光</span></span>
+  <button id="liveAgain" hidden><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><use href="#forward"/></svg>返回互动影棚</button>
+  <span id="shotMeta" hidden></span>
+ </div>
+ <div class="reticle" hidden aria-hidden="true"><span></span><b></b></div>
+</div>

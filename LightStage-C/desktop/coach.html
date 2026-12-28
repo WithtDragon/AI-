@@ -1,0 +1,58 @@
+<dialog id="coachRoom" aria-labelledby="coachHeading">
+ <header class="caTop">
+  <div class="caStamp"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#iris"/></svg></div>
+  <div><h2 id="coachHeading">小光 · 摄影助理</h2><small id="caProduct">本机摄影方案</small></div>
+  <div class="spacer"></div>
+  <span class="caTag">本机分析 · 不上传素材</span>
+  <button id="caClose" aria-label="关闭摄影助理" title="返回 · Esc">×</button>
+ </header>
+ <section id="caCatalog" hidden>
+   <div><small>LIGHTSTAGE　 /　 LOOKBOOK</small><h2>选择一套布光</h2><p id="caCatalogNote"></p></div>
+   <div id="caCards"></div>
+   <button id="caDescribe">描述自己的拍摄需求　↗</button>
+ </section>
+ <div class="caDesk" id="caDesk">
+  <section class="caChat">
+   <div id="caIdentity" hidden>
+     <div><label for="caKind">商品品类</label><select id="caKind" aria-label="核对商品品类"></select><span id="caSource"></span></div>
+     <p id="caEvidence"></p>
+   </div>
+   <div id="caMessages" role="log" aria-live="polite"></div>
+   <div id="caChips"></div>
+   <form id="caBrief">
+    <textarea id="caInput" rows="2" maxlength="360" placeholder="例如，精华液，冷调海报，左边留字" aria-label="描述你的拍摄需求"></textarea>
+    <div><button type="button" id="caForget">清空偏好</button><button type="submit" id="caSend">生成建议 <span>↵</span></button></div>
+   </form>
+  </section>
+  <section id="caDesign">
+   <div id="caTopLine"><b>摄影方案</b><span id="caFeatures"></span><button type="button" id="caPick" title="按用途比较这组试片">小光选片</button></div>
+   <div id="caProductView">
+     <div id="caFrame">
+       <canvas id="caPreview" width="1" height="1"></canvas><span id="caProgress"></span>
+       <button id="caHold" type="button" aria-pressed="false" hidden>按住看上一张</button>
+     </div>
+     <div class="caExplain">
+      <small id="caIndex">方案 01</small>
+      <h2 id="caStyle"></h2>
+      <p id="caReason"></p>
+      <h4>布光</h4><p id="caLight"></p>
+      <h4>机位与画幅</h4><p id="caAngles"></p>
+      <div id="caMeter"></div>
+     </div>
+   </div>
+   <div id="caChoices" role="group" aria-label="选择摄影方案"></div>
+   <div id="caActions">
+    <span id="caNotice"></span>
+    <button id="caBackdrop">更换背景</button>
+    <button id="caStart">从照片开始</button>
+    <button id="caApply">应用方案</button>
+   </div>
+  </section>
+  <section id="caGuide" hidden>
+   <span id="caStage"></span><h2 id="caTask"></h2>
+   <div id="caStatus"></div>
+   <div id="caGuidePlan"></div>
+   <button id="caContinue">继续拍摄</button>
+  </section>
+ </div>
+</dialog>

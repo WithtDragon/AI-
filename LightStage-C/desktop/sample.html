@@ -1,0 +1,53 @@
+<div id="bShop" hidden role="main" aria-label="花露水实物影棚">
+ <div class="bBar">
+  <button id="bExit"><svg class="ico" aria-hidden="true"><path d="M14 5 7 12l7 7" transform="scale(.7)"/></svg>返回</button>
+  <i data-i="Box"></i><b>驱蚊花露水</b><small>190 mL</small>
+  <div class="spacer"></div>
+  <button id="bLoad"><i data-i="FolderOpen"></i>载入参数</button>
+  <button id="bSave"><i data-i="Save"></i>保存参数</button>
+  <button id="bSet" class="secondary"><i data-i="Images"></i>四视角套图</button>
+  <button id="bPNG" class="primary"><i data-i="Download"></i>导出 PNG</button>
+ </div>
+ <div class="bRail">
+  <h3>观察模式</h3>
+  <button data-real="1"><i data-i="Orbit"></i>实拍 3DGS</button>
+  <button data-real="0"><i data-i="Sun"></i>光学模型</button>
+  <p id="bTip"></p>
+  <h3>相机视角</h3>
+  <button data-az="3.65">正面<span>04°</span></button>
+  <button data-az="38">斜侧<span>38°</span></button>
+  <button data-az="90">侧面<span>90°</span></button>
+  <button data-az="180">背面<span>180°</span></button>
+  <h3>布光对照</h3>
+  <button data-lamp="left"><b></b>左侧白光</button>
+  <button data-lamp="right"><b></b>右侧白光</button>
+  <button data-lamp="amber"><b></b>右侧暖光</button>
+  <p>对照预设将切到光学模型，保留相机位置。</p>
+ </div>
+ <div class="bStage">
+  <div class="bInfo"><span id="bState" role="status">载入中</span><span id="bDims"></span><div class="spacer"></div><button id="bGrid"><i data-i="Grid3X3"></i>构图线</button></div>
+  <div id="bGate"><div id="bMat"><div id="bGridlines" hidden></div></div></div>
+  <div class="bHelp"><span>拖动旋转　滚轮缩放　右键平移</span><button id="bCenter"><i data-i="Focus"></i>复位机位</button></div>
+ </div>
+ <div class="bInspector">
+  <h3><i data-i="Camera"></i>构图与输出</h3>
+  <label>画幅<select id="bAspect"><option>5:6</option><option>4:5</option><option>1:1</option><option>3:4</option><option>9:16</option><option>16:9</option></select></label>
+  <label>长边<select id="bLong"><option>960</option><option>1200</option><option selected>1920</option><option>2560</option><option>3200</option></select></label>
+  <div id="bCamera"></div>
+  <h3><i data-i="Sun"></i><span id="bLightTitle">光源</span></h3>
+  <div id="bLight"></div>
+  <label>灯光颜色<input type="color" id="bColor" value="#ffffff"></label>
+  <label>棚内环境<select id="bEnv"><option>木质桌面</option><option>柔光灰</option><option>深灰</option></select></label>
+  <h3><i data-i="SlidersHorizontal"></i>材质与部件</h3>
+  <div id="bMaterial"></div>
+  <div id="bComponents"><label>印刷字标<input type="checkbox" data-enabled="ink"></label><label>吸管<input type="checkbox" data-enabled="stem"></label><label>液体<input type="checkbox" data-enabled="fluid"></label></div>
+ </div>
+ <div id="bMask">
+   <div class="bSplash">
+    <div class="kicker">LIGHTSTAGE　 /　190 mL</div><h2 id="bTask">载入花露水样品</h2>
+    <p id="bExplain" role="status"></p>
+    <div class="bLoading"></div>
+    <button id="bPick" class="primary" hidden><i data-i="FolderOpen"></i>选择 B 分支 ZIP 或 demo/index.html</button>
+   </div>
+ </div>
+</div>

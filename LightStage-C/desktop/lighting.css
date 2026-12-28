@@ -1,0 +1,50 @@
+/* Independent key, fill and rim. The map is docked outside the photograph. */
+.lsMesh .mxLightTabs{
+  display:grid;grid-template-columns:1fr 1fr 1.22fr;
+  gap:2px;border-radius:8px;background:#101113;padding:3px
+}
+.lsMesh .mxLightTabs button{
+  padding:0 3px;font-size:12px;gap:5px;
+  white-space:nowrap;border-radius:6px;min-width:0
+}
+.mxLightTabs button i{
+  display:inline-grid;place-items:center;flex:none;width:15px;height:15px;
+  border-radius:50%;font:600 11px/1 "Segoe UI",sans-serif;
+  color:#121316;background:var(--rigTint)
+}
+.lsMesh .mxLightTabs button[aria-pressed=true]{background:#313236;color:var(--rigTint)}
+.lsMesh .mxLightTabs button:focus-visible{outline:1px solid var(--rigTint)}
+#meshRoom .lsMesh .mxBar button[data-m=aim]{display:inline-flex;flex:none}
+#meshRoom .lsMesh .mxBar button[data-m=grid]{margin-left:0;flex:none}
+#meshRoom .lsMesh .mxRail .mxAim:not([hidden]){
+ display:grid;justify-items:center;position:static;pointer-events:auto;box-sizing:border-box;
+ width:100%;padding:0 0 14px;margin-bottom:15px;border:0;border-bottom:1px solid #ffffff14;
+ font:12px/1.35 var(--ls-font);font-variant-numeric:tabular-nums;white-space:nowrap;
+ background:transparent;box-shadow:none;border-radius:0;color:#f0eee8
+}
+#meshRoom .mxAim .mxAimHead{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+#meshRoom .mxAimHead button{width:24px;height:24px;padding:0;color:#b9b8be;font-size:18px}
+#meshRoom .lsMesh .mxAim svg{width:min(100%,156px);margin:5px 0 7px;background:radial-gradient(circle,#3f465133,transparent 70%)}
+.mxAimHint{font-size:11px;color:#aaaab3;margin-top:6px}
+#meshRoom[data-mode=smart] .lsMesh:has(.mxAim:not([hidden])){grid-template-columns:clamp(151px,13.5vw,198px) minmax(0,1fr) clamp(264px,23vw,362px)}
+#meshRoom[data-mode=smart] .mxRail:has(.mxAim:not([hidden])){display:block;padding:14px 12px}
+#meshRoom[data-mode=smart] .mxRail>:not(.mxAim),#meshRoom[data-mode=pro] .mxQuickLights{display:none}
+.mxQuickLights{display:grid;gap:5px;width:100%;margin-top:16px}
+#meshRoom .mxQuickLights button{display:flex;align-items:center;gap:6px;padding:0 6px;font-size:12px;color:#dfdfe4}
+#meshRoom .mxQuickLights button[aria-pressed=true]{color:var(--rigTint);background:#303137}
+.mxQuickLights i{border-radius:50%;line-height:16px;width:16px;font-size:11px;font-style:normal;text-align:center;color:#17181b;background:var(--rigTint)}
+.mxQuickLights output{margin-left:auto;font-size:11px}
+@media(max-width:1030px){#meshRoom[data-mode=pro] .mxAimHint{display:none}#meshRoom[data-mode=pro] .mxAim .mxAimHead{font-size:12px}}
+.mxAim svg{overflow:visible;touch-action:none;user-select:none}
+.mxAim [data-dial]{cursor:grab;outline:none}
+.mxAim [data-dial]:active{cursor:grabbing}
+.mxAim text{pointer-events:none;font-family:"Segoe UI",sans-serif}
+.mxAim .mxDarkLamp .mxDialDisk{fill:#5c5d61}
+.mxAim .mxDarkLamp text{fill:#d6d7da}
+.mxAim .mxDialSelected .mxDialDisk{stroke:#fff;stroke-width:1.8}
+.mxAim [data-dial]:is(:hover,:focus-visible) .mxDialDisk{stroke:#fff;stroke-width:3}
+@media(max-width:1120px),(max-height:690px){
+ #meshRoom .lsMesh .mxBar:not(.mxFoot){gap:6px}
+ #meshRoom .lsMesh .mxBar:not(.mxFoot) button{padding-inline:7px}
+ .lsMesh .mxLightTabs button{gap:3px;font-size:11px}
+}

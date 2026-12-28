@@ -1,0 +1,21 @@
+/* Product identity stays in the existing coach and toolbar. */
+#caIdentity:not([hidden]){padding:14px 0 11px;border-bottom:1px solid #ffffff17}
+.caChat:has(#caIdentity:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto}
+#caIdentity>div{display:flex;align-items:center;gap:9px}
+#caIdentity label{font-size:13px;font-weight:600;color:#e3ddda;white-space:nowrap}
+#caSource{white-space:nowrap;color:#adaaa6;font-size:11px;margin-left:auto}
+#caIdentity p{font-size:12px;line-height:1.55;margin:8px 0 0;color:#b8b8bd;overflow-wrap:anywhere}
+#caKind,#adKind{font:500 12px var(--ls-font,'Microsoft YaHei',sans-serif);color:#ffdaab;background:#362b22;border:1px solid #765538;border-radius:7px;padding:4px 7px;height:29px;cursor:pointer;max-width:148px;text-overflow:ellipsis;color-scheme:dark}
+#caKind:hover,#adKind:hover{border-color:#c2925e}
+#caKind option,#adKind option{background:#1f2124;color:#f2eeec}
+#adKind:disabled{opacity:.6}
+#adAdvice{white-space:pre-line}
+#caIdentity:not([hidden])+#caMessages{padding-top:1px}
+#center .xgMeter .xgRecipe{font-size:11px;color:#f7cd99;margin-left:6px;background:#403329;border-radius:5px}
+#center .xgMeter .xgRecipe:hover{background:#574332;color:#ffdfb8}
+#center .xgMeter[data-folded=true] .xgRecipe,#center .xgMeter[data-trial] .xgRecipe{display:none}
+@container xg (width < 742px){#center .xgMeter .xgRecipe{display:none}}
+@media(max-width:1110px){#adModel{display:none}.adToolbar{gap:7px}}
+@media(max-width:970px){#caSource{display:none}#adKind{max-width:114px}}
+@media(max-height:760px){#caIdentity:not([hidden]){padding-block:9px}#caIdentity p{margin-top:5px}#caMessages{gap:9px}#caChips{max-height:64px}}
+@media(max-height:625px){#caIdentity p{display:none}#caIdentity:not([hidden]){padding-block:5px}}

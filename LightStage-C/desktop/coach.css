@@ -1,0 +1,171 @@
+/* Offline studio recommendations. No UI elements are drawn on export surfaces. */
+#homeCoach svg{color:#ffca8a;width:19px;height:19px}
+#lobby .rail #homeCoach{color:#ffd498}
+#lobby .rail #homeCoach small{margin-left:auto;color:#b8a184;font-size:11px}
+#lobby .rail #homeCoach:hover svg{transform:rotate(60deg);transition:transform .54s}
+#studioBar #studioCoach{color:#ffd193}
+@media(max-width:1150px){#studioBar #disk{display:none}#studioBar #studioCoach{padding:0 9px}}
+@media(max-height:740px){
+ #lobby.desktop .deskBrand{height:clamp(50px,8vh,66px);flex:none}
+ #lobby.desktop .rail button{min-height:31px;height:clamp(31px,5.25vh,37px)}
+ #lobby.desktop .rail .views{padding-top:10px;margin-top:9px;gap:2px}
+ #lobby.desktop .rail .fileActions{gap:3px}
+ #lobby.desktop .railFoot{padding-top:7px}
+}
+#coachRoom{
+ --ch:#ffca88;--mut:#aeafb4;--line:#ffffff15;
+ padding:0;overflow:hidden;max-width:96vw;max-height:95vh;width:min(1410px,94vw);height:min(850px,90vh);
+ border:1px solid #454447;border-radius:17px;background:#17181a;color:#efece9;
+ font:14px/1.55 var(--ls-font);box-shadow:0 30px 110px #000a
+}
+#coachRoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#coachRoom::backdrop{background:#080809bc;backdrop-filter:blur(17px)}
+#coachRoom button,.adToolbar button,.adStrip button,.lsMesh .adSmart button{color:#e6e5e6;gap:8px;font:inherit;border-radius:8px;min-height:32px;transition:background .18s,color .18s}
+#coachRoom button:hover:enabled,.adToolbar button:hover,.adStrip button:hover,.lsMesh .adSmart button:hover{background:#ffffff0c;color:white}
+#coachRoom :focus-visible,.adToolbar :focus-visible,.adStrip :focus-visible{outline:2px solid #ffd99e;outline-offset:2px}
+.caTop{padding:14px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,#27231f,#1b1c1e 43%)}
+.caStamp{display:grid;place-items:center;width:40px;height:40px;color:var(--ch)}
+.caStamp svg{width:100%;height:100%}
+#coachHeading{font-size:18px;letter-spacing:.045em;line-height:1.35;margin:0}
+.caTop small{color:#bcb6ae;font-size:12px;max-width:46vw;display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.caTag{color:#c0c1c4;letter-spacing:.05em;font-size:12px}
+.caTag:before{display:inline-block;width:6px;height:6px;border-radius:50%;content:"";background:#97ccb6;margin-right:9px}
+#coachRoom #caClose{height:35px;width:35px;font-size:23px;background:#ffffff08;border-radius:50%;line-height:1}
+.caDesk{display:grid;grid-template-columns:clamp(276px,27vw,380px) minmax(0,1fr);min-height:0}
+.caChat{display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:0 clamp(14px,1.5vw,24px) 18px;background:#1c1d20;border-right:1px solid var(--line);gap:14px;min-height:0}
+#caMessages{min-height:0;overflow:auto;padding:18px 4px 6px 0;display:flex;flex-direction:column;gap:15px;scrollbar-width:thin}
+#caMessages>div{white-space:pre-line;overflow-wrap:anywhere;line-height:1.8}
+.caReply{color:#e1ded9;font-size:14px}
+.caReply:before{content:"摄影助理";display:block;color:var(--ch);font-size:12px;letter-spacing:.07em;margin-bottom:5px}
+.caAsk{background:#433528;border-radius:12px 12px 2px 12px;padding:8px 13px;align-self:end;max-width:93%;color:#ffe0b3}
+#caChips{display:flex;gap:6px;flex-wrap:wrap;max-height:102px;overflow:auto;scrollbar-width:thin}
+#coachRoom #caChips button{color:#c8c6c3;border:1px solid #414145;padding:3px 10px;font-size:12px;min-height:28px;border-radius:16px}
+#coachRoom #caChips button:hover{border-color:#ab865c;color:#ffd898;background:#30291f}
+#caBrief,#adQuery{display:grid;min-width:0;border:1px solid #464649;background:#121315;border-radius:11px;padding:9px 11px;gap:6px}
+#caBrief:focus-within,#adQuery:focus-within{border-color:#bf9669}
+#caBrief>div{display:flex;justify-content:space-between;align-items:center}
+#coachRoom textarea,#adQuery textarea{display:block;resize:none;width:100%;padding:0;color:#eeeae1;font:14px/1.65 var(--ls-font);background:transparent;outline:none;border:0;user-select:text}
+#coachRoom #caForget{color:var(--mut);font-size:12px;padding:0}
+#coachRoom #caSend,#coachRoom #caApply,#coachRoom #caContinue,.adToolbar #adResults,.lsMesh #adQuery button{background:#ffcb8c;color:#241b11;font-weight:600;padding:0 14px}
+#coachRoom #caSend{font-size:13px}#coachRoom #caSend span{font:15px var(--ls-font)}
+#coachRoom :is(#caSend,#caApply,#caContinue):hover:enabled,.adToolbar #adResults:hover,.lsMesh #adQuery button:hover{background:#ffdfb3}
+#caDesign{padding:clamp(14px,1.5vw,26px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(12px,2vh,20px);overflow:hidden}
+#caTopLine,#caActions{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#caTopLine b{font-size:16px;letter-spacing:.04em;white-space:nowrap}
+#caFeatures,#caNotice{font-size:12px;color:var(--mut)}
+#caFeatures{text-align:right}
+#caProductView{display:grid;grid-template-columns:minmax(0,1fr) clamp(205px,19vw,290px);min-height:0;gap:clamp(12px,1.55vw,28px)}
+#caFrame{position:relative;min-width:0;min-height:0;display:grid;grid-template:100%/100%;place-items:center;background:radial-gradient(ellipse,#2b2926,#0d0d10);border-radius:12px;overflow:hidden}
+#caFrame canvas{height:100%;width:100%;object-fit:contain}
+#caFrame #caOlder{position:absolute;inset:0;background:#111215}
+#coachRoom #caFrame #caHold{position:absolute;left:12px;bottom:12px;font-size:12px;padding:0 12px;min-height:30px;height:30px;background:#131417d9;color:white;border:1px solid #ffffff3a;touch-action:none;user-select:none}
+#coachRoom #caFrame #caHold[aria-pressed=true]{background:#ffcb8c;color:#241b11}
+#coachRoom #caMeter button{display:block;font-size:12px;margin-top:7px;min-height:26px;height:auto;padding:3px 10px;border:1px solid #715237;color:var(--ch)}
+#caProgress{padding:20px;color:#d6bb95;text-align:center}
+.caExplain{overflow:auto;scrollbar-width:thin;align-self:center;max-height:100%;padding-right:5px}
+.caExplain small,#caStage{font:500 12px var(--ls-num);color:var(--ch);letter-spacing:.09em}
+.caExplain h2,#caGuide h2{font-size:clamp(21px,2.2vw,34px);line-height:1.22;margin:8px 0 11px;letter-spacing:.025em}
+.caExplain h4{font-size:13px;color:var(--ch);margin:16px 0 4px;font-weight:500}
+.caExplain p{font-size:13px;color:#cccbd0;line-height:1.7}
+#caMeter{font-size:12px;color:#afafb4;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+#caChoices,#adThumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.86vw,14px);min-width:0}
+#caChoices>button,#adThumbs>button{height:auto;padding:3px 3px 6px;display:grid;gap:5px;grid-template-columns:minmax(0,1fr);font-size:13px;line-height:1.4;color:#c7c7ca;border:1px solid transparent;background:#202125;position:relative}
+#caChoices>button[aria-pressed=true],#adThumbs>button[aria-pressed=true]{border-color:#f7c07e;background:#392e22;color:#ffcf92}
+#caChoices canvas,#adThumbs canvas{width:100%;height:clamp(51px,11.7vh,136px);object-fit:contain;background:#101012;border-radius:5px}
+#caChoices>button:not(.hasPhoto):before,#adThumbs>button:not(.hasPhoto):before{content:"试光中";position:absolute;top:25%;left:0;width:100%;color:#ccc0b2;font-size:11px}
+#caChoices>button.unavailable:before,#adThumbs>button.unavailable:before{content:"预览失败"}
+#caNotice{margin-right:auto}
+#coachRoom #caActions button{flex:none;padding:0 16px;height:38px}
+#caStart{border:1px solid #ffffff38}
+#caGuide{padding:clamp(26px,4.1vw,76px);overflow:auto;background:radial-gradient(ellipse at 90% 8%,#3a2d21,transparent 62%)}
+#caGuide h2{margin:17px 0}
+#caStatus{white-space:pre-line;color:#d3d0cc;line-height:1.9;font-size:16px}
+#caGuidePlan{margin:20px 0;padding:16px 0;border-block:1px solid var(--line);color:var(--ch);overflow-wrap:anywhere}
+#coachRoom #caContinue{height:41px}
+#meshRoom.hasDirector{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#meshRoom[data-mode=smart] .lsMesh{grid-template-columns:minmax(0,1fr) clamp(264px,23vw,362px)}
+#meshRoom[data-mode=smart] :is(.mxPanel,.mxRail),#meshRoom[data-mode=pro] .adSmart{display:none}
+.adToolbar,.adStrip{display:flex;gap:12px;align-items:center;background:#191a1d;padding:8px 16px;border-block:1px solid #313236;font:13px var(--ls-font);color:#cccbd0}
+.adToolbar button,.adStrip button{padding-inline:12px}
+.adModes{display:flex;background:#101113;border-radius:8px;padding:3px}
+.adToolbar .adModes button{height:28px;min-height:28px}
+.adModes [aria-pressed=true]{background:#453729;color:#ffd096}
+#adModel{color:#b0b1b6;font-size:12px}
+.adSmart{min-width:0;min-height:0;overflow:auto;padding:clamp(13px,1.4vw,22px)}
+.adSmart small{color:#ffcb8c;font-size:12px;letter-spacing:.04em}
+.adSmart h2{font-size:22px;margin:9px 0}
+.adSmart p{font-size:13px;color:#cfced1;line-height:1.7}
+#adDetails{margin:10px 0 14px;white-space:pre-line;color:#acaeb5;font-size:12px;line-height:1.6}
+.lsMesh #adFirst{background:#403325;color:#ffd49f;width:100%;margin-bottom:14px}
+.lsMesh #adQuery button{font-size:12px;height:30px}
+#adText{min-height:42px}
+.adStrip{gap:16px;padding:9px 16px 11px}
+.adStrip #adPlan{display:block;height:auto;text-align:left;color:#f2ede4;line-height:1.75;font-size:14px;flex:none}
+#adPlan small{font-size:12px;color:#ffcb8c}
+#adThumbs{flex:1}
+#adThumbs>button{display:flex;padding:4px 8px 4px 4px;gap:10px;justify-content:flex-start}
+#adThumbs canvas{width:clamp(44px,6vw,96px);height:clamp(48px,7.3vh,78px);flex:none}
+.adTrail{display:grid;gap:2px;min-width:122px}
+#adHistory{padding:3px 8px;border:1px solid #3c3c40;border-radius:6px;background:#17181a;color:#cccbd1;font:12px var(--ls-font);width:132px;height:28px}
+@media(max-width:1160px){
+ #adThumbs>button{gap:5px;font-size:12px;padding-right:3px}
+ #adThumbs canvas{width:43%}
+ .adStrip{gap:8px;padding-inline:8px}
+ .adStrip #adPlan{padding-inline:7px}
+ #adThumbs{gap:5px}
+}
+@media(max-height:690px),(max-width:1020px){
+ #coachRoom{width:96vw;height:95vh}
+ .caTop{padding:8px 15px}
+ #caDesign{gap:9px;padding:13px}
+ .caExplain{align-self:start}
+ .caExplain h4{margin-top:8px}
+ #caChoices canvas{height:clamp(45px,10.7vh,75px)}
+ .caChat{gap:9px;padding-bottom:12px}
+ #caChips{max-height:65px}
+ #caMessages>div{font-size:13px}
+ #caTopLine b{font-size:14px}
+ .adToolbar{padding-block:4px}
+ .adStrip{padding-block:6px}
+ .adSmart{padding:12px}
+ .lsMesh #adFirst{margin-bottom:8px}
+ .adStrip{padding-block:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] #coachRoom[open],html[data-motion=on] .caReply:last-child,html[data-motion=on] #caPreview{animation:lsCoachIn .26s ease-out}
+}
+@keyframes lsCoachIn{from{opacity:.25;translate:0 6px}}
+#coachRoom h2,.caTop{height:auto}
+#coachRoom #caChips button{height:28px}
+#coachRoom #caChips{max-height:97px}
+#caMessages,.caExplain,.adSmart,#caChips{scrollbar-gutter:stable}
+#caMessages::-webkit-scrollbar,.caExplain::-webkit-scrollbar,.adSmart::-webkit-scrollbar,#caChips::-webkit-scrollbar{width:5px}
+#caCatalog{padding:clamp(16px,2.9vw,56px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;gap:clamp(14px,3.3vh,32px);background:radial-gradient(ellipse at 13% -20%,#413022,transparent 55%),#131416}
+#caCatalog small{color:#ffcc8f;font:12px var(--ls-num);letter-spacing:.15em}
+#caCatalog h2{font:600 clamp(22px,2.3vw,35px)/1.35 var(--ls-font);margin:9px 0;color:#fff7ea}
+#caCatalogNote{font-size:14px;color:#d0c7be}
+#caCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);min-height:0}
+#coachRoom #caCards button{background:#1f2023;padding:0;border:1px solid #ffffff12;display:grid;min-height:0;grid-template: minmax(0,1fr) auto auto / 100%;height:auto;overflow:hidden;border-radius:12px;text-align:left;gap:0;transition:transform .3s,border-color .26s}
+#coachRoom #caCards button:hover{transform:translateY(-5px);border-color:var(--ch)}
+#caCards canvas{width:100%;height:100%;display:block;object-fit:contain;background:radial-gradient(ellipse,#323032,#111214)}
+#caCards strong{padding:13px 13px 4px;display:block;color:#f4efea;font-size:clamp(15px,1.28vw,21px)}
+#caCards span{padding:0 13px 16px;color:#bab5b0;font-size:13px;white-space:normal;line-height:1.65}
+#coachRoom #caDescribe{justify-self:start;min-height:40px;background:var(--ch);color:#1b130a;padding:0 17px;font-weight:600}
+#coachRoom #caDescribe:hover{background:#ffe3bb}
+#adThumbs button[aria-pressed=true] span{color:#ffce96}
+@media(max-height:680px){
+ #caCatalog{padding:16px 20px;gap:12px}
+ #caCatalog h2{margin:3px 0}
+ #caCards strong{padding:8px 9px 3px}
+ #caCards span{padding:0 9px 8px;line-height:1.4;font-size:12px}
+ #coachRoom #caChips{max-height:64px}
+ #coachRoom #caActions button{height:35px}
+ #coachRoom #caActions{gap:7px}
+ #coachRoom .caTop{padding-block:6px}
+ .adSmart h2{margin:4px 0}
+ #adDetails{margin:6px 0}
+ #adQuery{padding:6px}
+ .adSmart #adText{font-size:13px;line-height:1.5}
+}
+@media(max-width:1000px){#adModel{max-width:31vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}#adThumbs>button{flex-direction:column;gap:3px;text-align:center}#adThumbs canvas{width:100%;height:39px}}
+html[data-motion=off] #coachRoom *,html[data-motion=off] #coachRoom #caCards button:hover{transition:none;transform:none}

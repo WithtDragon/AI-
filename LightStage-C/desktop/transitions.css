@@ -1,0 +1,28 @@
+/* Keep the selection mark in the rail's scroll space, outside the button hit boxes. */
+#lobby .rail .views{position:relative}
+#lobby .rail .views::after{
+  content:"";position:absolute;top:0;left:-5px;width:3px;height:20px;
+  background:var(--gold);border-radius:3px;pointer-events:none;
+  transform:translateY(var(--page-center,-30px)) translateY(-50%)
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=on] #lobby .rail .views::after{
+    transition:transform .33s cubic-bezier(.18,.8,.22,1)
+  }
+  /* Never translate the proof surface. The loupe uses its exact screen coordinates. */
+  html[data-motion=on] #lobby #lightbox{animation:lsProofFade .32s ease-out}
+  html[data-motion=on] #lobby :is(#prints,#plans) .deskHeading,
+  html[data-motion=on] #lobby #prints .film button,
+  html[data-motion=on] #lobby #plans :is(.workspaceDraft,.launchHead,#homeTakes){
+    animation:lsPageLift .36s cubic-bezier(.17,.8,.25,1) var(--arrive,0ms) backwards
+  }
+  #lobby #prints .film button:nth-child(1),#lobby #plans .workspaceDraft{--arrive:45ms}
+  #lobby #prints .film button:nth-child(2){--arrive:78ms}
+  #lobby #prints .film button:nth-child(3),#lobby #plans .launchHead{--arrive:110ms}
+  #lobby #prints .film button:nth-child(4),#lobby #plans #homeTakes{--arrive:145ms}
+}
+@keyframes lsProofFade{from{opacity:.3}}
+@keyframes lsPageLift{from{opacity:.15;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+  #lobby.desktop .rail .views button,#lobby.desktop #prints *{transition:none!important}
+}

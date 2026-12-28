@@ -1,0 +1,70 @@
+/* Live advice stays in its own grid row, outside the export canvas. */
+.dsPair.xgHost{grid-template-rows:minmax(0,1fr) auto}
+.dsPair.xgHost[data-view=set]>.xgMeter{display:none}
+.dsPair.xgHost>.xgMeter{grid-area:2/1/3/-1;margin-top:8px}
+#center>.xgMeter{width:calc(100% - 36px);margin-bottom:10px}
+body.focus .xgMeter{display:none}
+.xgMeter{--xgold:#ffd194;--xf:#ebe9e6;container:xg / inline-size;position:relative;min-width:0;flex:none;color:var(--xf);background:linear-gradient(115deg,#242324,#1d1e21 54%);border:1px solid #ffffff15;border-radius:10px;overflow:hidden;font:12px/1.4 var(--ls-font,'Segoe UI','Microsoft YaHei',sans-serif);letter-spacing:normal;user-select:none}
+.xgMeter *{box-sizing:border-box}
+.xgMeter [hidden]{display:none!important}
+.xgBar,.xgTypes,.xgDecision,.xgBody{display:flex;align-items:center;gap:7px;min-width:0}
+.xgBar{height:35px;padding:5px 9px 2px 11px}
+.xgMeter :is(button,select){cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#c7c8cb;background:transparent;margin:0;border:0;padding:0 7px;height:25px;min-width:0;flex:none;font:inherit;white-space:nowrap;border-radius:6px}
+.xgMeter :is(button,select):focus-visible{outline:2px solid var(--xgold);outline-offset:-2px}
+.xgMeter button:disabled{opacity:.54;cursor:default}
+.xgMeter button:not(:disabled):hover{color:#fff;background:#ffffff12}
+.xgMeter button.xgToggle{padding:0;color:var(--xgold);gap:3px}
+.xgToggle svg,.xgRefresh svg{width:16px;height:16px}
+.xgToggle svg:first-child{height:18px;width:18px;margin-right:3px}
+.xgToggle b{font-size:13px;letter-spacing:.02em}
+.xgToggle span{color:#d8c9b8}
+.xgToggle svg:last-child{width:13px;opacity:.65}
+.xgTypes{position:relative;gap:2px;border-left:1px solid #ffffff20;padding-left:8px;margin-left:3px}
+.xgTypes button i{height:5px;width:5px;flex:none;border-radius:50%;background:#888a92}
+.xgTypes button[data-level='0'] i{background:#7fbca6}
+.xgTypes button[data-level='1'] i{background:#e5b778}
+.xgTypes button:is([data-level='2'],[data-level='3']) i{background:#ff965f;box-shadow:0 0 0 3px #ff965f15}
+.xgTypes button[data-level=lock] i{background:transparent;border:1px solid #aca6a1}
+.xgMeter .xgTypes button[aria-pressed=true]{background:#473727;color:#ffdaa9}
+.xgBar .xgInfo{margin-left:auto;font:11px var(--ls-num,'Segoe UI',sans-serif);color:#b4b2b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xgMeter select.xgGoal{display:block;background:#191a1c;border:1px solid #ffffff1f;color:#dfdfdf;padding-inline:6px;color-scheme:dark}
+.xgMeter button.xgRefresh{padding:0;width:24px}
+.xgBody{min-height:41px;padding:3px 10px 8px 13px;justify-content:space-between}
+.xgCopy{color:#c8c7c6;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.xgCopy b{color:var(--xf);font-weight:600;margin-right:9px}
+.xgCopy b:after{content:"";display:inline-block;height:9px;width:1px;margin-left:9px;background:#ffffff27}
+.xgMeter .xgBody button{height:28px;font-size:12px;padding-inline:10px;border:1px solid #ffffff20}
+.xgMeter .xgBody :is(.xgTry,.xgKeep){color:#281c0f;background:var(--xgold);font-weight:600}
+.xgMeter .xgBody :is(.xgTry,.xgKeep):hover{background:#ffe2b9;color:#201810}
+.xgDecision{gap:5px;flex:none}
+.xgMeter .xgBody .xgOrigin{touch-action:none}
+.xgMeter .xgBody .xgOrigin[aria-pressed=true]{background:#604829;color:#ffe1b2}
+.xgMeter[data-trial] .xgCopy b{color:var(--xgold)}
+.xgMeter[data-folded=true] :is(.xgTypes,.xgGoal,.xgRefresh,.xgBody){display:none}
+.xgMeter[data-folded=true] .xgBar{height:32px;padding-block:3px}
+.xgMeter[data-folded=true] .xgToggle svg:last-child{transform:rotate(180deg)}
+#frame canvas.xgProof,.mxMat canvas.xgProof{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;border:0}
+#frame canvas.xgBehind,.mxMat canvas.xgBehind{opacity:0}
+@container xg (width < 565px){
+ .xgBar{padding-inline:6px;gap:4px}
+ .xgTypes{gap:0;padding-left:4px;margin-left:0}
+ .xgMeter .xgTypes button{padding:0 5px}
+ .xgBody{padding-inline:9px}
+ .xgMeter:not([data-folded=true]) .xgInfo{font-size:0}
+ .xgMeter[data-trial] .xgBody{flex-wrap:wrap}
+ .xgDecision{margin-left:auto}
+}
+@container xg (width < 408px){
+ .xgToggle span,.xgToggle svg:last-child{display:none}
+ .xgBar{gap:2px}
+ .xgTypes{border:0;padding-left:1px}
+ .xgMeter .xgTypes button{padding:0 4px;gap:3px}
+ .xgMeter select.xgGoal{padding-inline:2px;font-size:11px}
+ .xgBody{font-size:11px;align-items:center;gap:4px}
+ .xgMeter .xgBody button{padding-inline:6px;font-size:11px}
+}
+@container xg (width < 322px){
+ .xgMeter button.xgRefresh,.xgMeter:not([data-folded=true]) .xgToggle b{display:none}
+ .xgBody{flex-wrap:wrap}
+}
+@media(max-height:680px){.xgBar{height:30px}.xgMeter .xgBody{min-height:32px;padding-block:2px 5px}}

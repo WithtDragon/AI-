@@ -1,0 +1,76 @@
+/* Keep the toggle independent of the scrolling menu, including when the
+   whole rail has slid off the left edge of the launch centre. */
+#lobby.desktop{
+ --rail:clamp(212px,16.65vw,272px);
+ --brand-row:clamp(68px,10.25vh,98px);
+ --rail-pad:clamp(11px,1vw,17px);
+ --rail-handle:34px
+}
+#lobby.desktop #launchRail{
+ display:grid;grid-template-rows:var(--brand-row) minmax(0,1fr) auto auto;
+ padding:0 var(--rail-pad) 12px;width:var(--rail);overflow:hidden;min-height:0;
+ transform:translateX(0);z-index:2
+}
+#lobby.desktop #launchRail .deskBrand{
+ height:100%;padding-left:4px;font-size:clamp(17px,1.49vw,23px)
+}
+#lobby.desktop #launchRail .deskBrand svg{margin-right:7px}
+#lobby.desktop .railScroll{
+ margin-inline:calc(-1 * var(--rail-pad));padding:4px var(--rail-pad) 9px;
+ min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#lobby.desktop #railToggle{
+ position:absolute;top:calc((var(--brand-row) - var(--rail-handle)) / 2);
+ left:calc(var(--rail) - var(--rail-pad) - var(--rail-handle));z-index:6;
+ width:var(--rail-handle);height:var(--rail-handle);display:grid;place-items:center;
+ border-radius:9px;background:#ffffff06;border:1px solid #ffffff16;color:#c4c2bf
+}
+#lobby.desktop #railToggle:hover{color:#ffd097;border-color:#ffc77a6e;background-color:#433526}
+#lobby.desktop #railToggle:focus-visible{outline-offset:2px}
+#lobby.desktop[data-rail=closed]{grid-template-columns:0px minmax(0,1fr)}
+#lobby.desktop[data-rail=closed] #launchRail{transform:translateX(-100%);visibility:hidden;pointer-events:none}
+#lobby.desktop[data-rail=closed] #railToggle{
+ top:calc(var(--edge) + 12px);left:calc(var(--edge) + 12px);
+ background-color:#19191ade;backdrop-filter:blur(9px);border-color:#ffffff32;color:#ffe5bf
+}
+#lobby.desktop[data-rail=closed] #railToggle .railArrow{transform-origin:15px 12px;transform:rotate(180deg)}
+#lobby.desktop[data-rail=closed] .deskHeading{
+ padding-left:calc(var(--rail-handle) + 15px);min-height:var(--rail-handle)
+}
+#lobby.desktop[data-rail=closed]:has(#start[hidden]) #railToggle{top:var(--edge);left:var(--edge)}
+/* The primary photograph action on the cover already opens step zero.
+   A separate link is useful on other pages and when resuming later steps. */
+#lobby.desktop:not([data-task-step="1"]):not([data-task-step="2"]):has(#start:not([hidden])) #launchFlow{display:none}
+#lobby.desktop #launchRail .fileActions #openMesh{
+ color:var(--gold);background:#ffbf7711;border:1px solid #ffc58432;font-weight:550
+}
+#lobby.desktop #launchRail .fileActions #openMesh:hover{background:#ffc5841c;border-color:#ffc58460}
+#lobby.desktop #openMesh small{margin-left:auto;font:12px var(--ls-num);opacity:.81}
+#lobby.desktop #launchRail #examplesToggle .ico:last-child{width:15px;margin-left:auto;color:#a6a4a2}
+#lobby.desktop #examplesToggle[aria-expanded=true] .ico:last-child{transform:rotate(90deg)}
+#lobby.desktop #launchRail #examplesList:not([hidden]){display:grid;gap:2px}
+#lobby.desktop #launchRail #examplesList button{
+ border:0;background:transparent;margin:0;padding-left:clamp(18px,1.65vw,27px);
+ color:#c4c3c6;height:clamp(32px,4.55vh,43px);min-height:32px;font-size:13px;gap:8px
+}
+#lobby.desktop #launchRail #examplesList button:hover{background:#ffffff0c;color:#fff}
+#lobby.desktop #launchRail #examplesList button[aria-current],
+#lobby.desktop #launchRail .views:has(#examplesList[hidden] [aria-current]) #examplesToggle{background:#342b22;color:#ffd098}
+#lobby.desktop #launchRail kbd{margin-left:auto;white-space:nowrap;font-size:11px}
+#lobby.desktop #launchRail button:focus-visible{outline-offset:-1px}
+#lobby.desktop #launchRail .railFoot{padding-inline:8px}
+@media (prefers-reduced-motion:no-preference){
+ html[data-motion=on] #lobby.desktop:not([data-starting]){transition:grid-template-columns .24s cubic-bezier(.23,.93,.29,1)}
+ html[data-motion=on] #lobby.desktop:not([data-starting]) #launchRail{transition:transform .24s cubic-bezier(.23,.93,.29,1),visibility .24s}
+ html[data-motion=on] #lobby.desktop #railToggle{transition:left .24s cubic-bezier(.23,.93,.29,1),top .24s,background-color .18s}
+ html[data-motion=on] #examplesToggle .ico:last-child{transition:transform .18s}
+}
+@media(max-height:680px){
+ #lobby.desktop{--brand-row:56px}
+ #lobby.desktop #launchRail .views{margin-top:7px;padding-top:7px}
+ #lobby.desktop #launchRail .railFoot{padding-top:8px;margin-top:5px}
+}
+@media(pointer:coarse){
+ #lobby.desktop{--rail-handle:42px;--rail:clamp(222px,16.65vw,272px)}
+ #lobby.desktop #launchRail #examplesList button{min-height:40px}
+}

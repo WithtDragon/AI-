@@ -1,0 +1,17 @@
+#lobby .proofTools{display:flex;gap:10px;align-items:stretch}
+#lobby .proofTools #editPrint{flex-shrink:1;min-width:0}
+#lobby #proofLoupeToggle{align-self:stretch;gap:6px;min-width:64px;padding:0 10px;border:1px solid #ffffff24;border-radius:7px;font:600 13px "Segoe UI",sans-serif;color:#bebec3}
+#lobby #proofLoupeToggle[aria-pressed=true]{color:var(--gold);background:#ffc07910;border-color:#ffc07963}
+#lobby #proofLoupeToggle:hover{color:#ffe0b9;border-color:#ffd29c}
+#lightbox img[aria-hidden=true]{pointer-events:none}
+#lightbox.canInspect img[aria-hidden=false]{touch-action:none;user-select:none;-webkit-user-drag:none}
+#lightbox.inspecting img[aria-hidden=false]{cursor:crosshair}
+#lightbox:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+#lightbox .turn{z-index:4}
+#proofLoupe,#proofSpot{position:absolute;top:0;left:0;pointer-events:none;z-index:2;display:block;border-radius:50%;box-shadow:0 0 0 1px #12111380,0 8px 33px #0a08084a}
+#proofLoupe{outline:1.5px solid #fff5ded9;outline-offset:-1px;background:#141416}
+#proofSpot{z-index:3;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border:1.5px solid #ffefda;background:#15151955}
+#proofLoupe[hidden],#proofSpot[hidden]{display:none}
+#proofLoupe:not([hidden]){animation:lsInspectIn .16s cubic-bezier(.15,.8,.25,1) both}
+@keyframes lsInspectIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){#proofLoupe:not([hidden]){animation:none}}

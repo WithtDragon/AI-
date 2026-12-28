@@ -1,0 +1,151 @@
+/* Only the photograph is exported. Viewport tools stay outside both canvases. */
+.dsPair{display:grid;grid-template-columns:var(--stageWidth,52%) 10px minmax(0,1fr);grid-template-rows:minmax(0,1fr);position:relative;width:100%;min-width:0;min-height:0;overflow:hidden;--rule:#ffffff15;--ink:#151619;--gold:#ffd096;color:#e4e3e2;font:13px/1.4 var(--ls-font);user-select:none}
+#center>.dsPair{width:calc(100% - 26px);flex:1;margin:0 auto 12px}
+.dsSet,.dsCamera{min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px var(--rule);background:var(--ink)}
+.dsCamera{display:grid;grid-template:100%/100%;background:radial-gradient(ellipse at center,#212225,#121315)}
+.dsCamera>.mxGate,.dsCamera>#stage{margin:0;width:100%;height:100%;min-width:0;min-height:0}
+.dsCamera>#stage{container-type:inline-size}
+.dsPair :is(#frame,.mxMat)::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:2;border-radius:inherit;border:2px solid #ffc780;opacity:0;transition:opacity .2s}
+.dsPair.dsConstrained :is(#frame,.mxMat)::after{opacity:.94;transition:none}
+.dsCamera #tools{bottom:9px}
+.dsSet{display:grid;grid-template-rows:minmax(0,1fr) auto;container-type:inline-size}
+.dsWorld{position:relative;width:100%;min-width:0;min-height:0;overflow:hidden;isolation:isolate;border-radius:10px 10px 0 0;touch-action:none}
+.dsWorld canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.dsWorld canvas:active{cursor:grabbing}
+.dsName,.dsWorld .dsHome{position:absolute;top:11px;background:#141518b8;color:#f2eee6;backdrop-filter:blur(8px);border-radius:8px;border:1px solid var(--rule)}
+.dsName{left:11px;display:flex;gap:7px;align-items:center;font-size:11px;padding:5px 9px;pointer-events:none;letter-spacing:.04em}
+.dsName:before{content:"";width:6px;height:6px;border-radius:50%;background:#ffca85}
+.dsWorld .dsHome{height:28px;width:28px;padding:0;right:11px}
+.dsWorld .dsHome:hover{color:#ffc889}
+.dsPair .dsWorld .dsReplay{position:absolute;right:45px;top:11px;width:28px;height:28px;border-radius:8px;color:#f2eee6;backdrop-filter:blur(8px);border:1px solid var(--rule);padding:0;background:#141518b8}
+html:not([data-motion=on]) .dsReplay,.dsPair[data-enter=playing] .dsReplay{display:none}
+@media(prefers-reduced-motion:reduce){.dsReplay{display:none}}
+.dsOrbit{display:none;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;fill:none;stroke:#ffefc4ab;stroke-width:1.3;stroke-dasharray:5 5}
+.dsLeaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.65;stroke-width:1.3}
+.dsPair[data-enter=playing] .dsLeaders{opacity:var(--reveal,0)}
+.dsPair .dsWorld .dsPin:before{content:"";position:absolute;inset:-5px;border-radius:50%}
+.dsPair .dsWorld .dsPin:active{cursor:grabbing}
+.dsPair .dsWorld .dsPin{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--dot);border-radius:50%;color:var(--dot);background:#121315dd;box-shadow:0 2px 7px #0005;width:25px;height:25px;min-width:0;padding:0;font:600 12px/1 var(--ls-num);touch-action:none;cursor:move}
+.dsPair .dsWorld .dsPin:is(:hover,[aria-pressed=true]){color:#161616;background:var(--dot);box-shadow:0 0 0 4px #fff2,0 2px 7px #0004}
+.dsPair .dsWorld .dsPin.dsDim{border-style:dashed;opacity:.78}
+.dsPair :focus-visible,.dsModes button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dsControl{background:#1d1f22;display:flex;gap:9px;height:42px;align-items:center;border-top:1px solid var(--rule);padding:0 13px;font-size:12px;white-space:nowrap}
+.dsControl label{display:flex;align-items:center;flex:1;min-width:0;gap:9px;color:#b7b8bf}
+.dsControl input[type=range]{flex:1;min-width:28px;cursor:pointer;height:4px;border-radius:8px;appearance:none;background:linear-gradient(90deg,#efbc7f var(--p),#45454c var(--p));margin:0}
+.dsControl input[type=range]::-webkit-slider-thumb{width:11px;height:11px;border-radius:50%;background:#ffd193;appearance:none}
+.dsControl .dsPick{background:none;padding:0 3px;min-width:55px;height:25px;font-size:12px;text-align:left}
+.dsControl output{font:12px var(--ls-num);min-width:33px;text-align:right;color:#eeeae3}
+.dsControl .dsAngle{margin-right:auto;text-align:left;min-width:37px;color:#bcbcc5}
+.dsRigBar{min-width:0;background:#1d1f22}
+.dsRigBar .dsStops:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:0 9px 8px}
+.dsPair .dsRigBar .dsStops button,.dsPair .dsControl .dsMetric{min-width:0;height:26px;padding:0;gap:2px;white-space:nowrap;font:12px var(--ls-font);background:#2b2d31;color:#cdced2;border-radius:6px}
+.dsPair .dsRigBar .dsStops button:is(:hover,[aria-pressed=true]){background:#4c3a28;color:#ffd194}
+.dsPair .dsRigBar .dsStops button.dsFlip{background:#232426;border:1px solid #ffffff20;color:#ffd194}
+.dsPair .dsControl .dsMetric{flex:none;width:45px;font-size:11px}
+.dsPair .dsControl .dsMetric:after{content:'⇄';color:#f5c78d;margin-left:1px}
+.dsPair[data-enter=playing] .dsRigBar{visibility:hidden}
+.dsPair .dsRigBar .dsStops button:disabled{opacity:.48}
+.dsPair .dsControl:has(.dsMetric:not([hidden])) label output{min-width:40px}
+.dsPair .dsRigBar .dsControl input[type=range]{height:18px;background:linear-gradient(90deg,#efbc7f var(--p),#45454c var(--p)) center/100% 4px no-repeat}
+.dsPair .dsRigBar .dsControl input[type=range]::-webkit-slider-thumb{width:13px;height:13px}
+@container (width < 290px){
+ .dsPair .dsRigBar .dsStops:not([hidden]){padding:0 5px 6px;gap:2px}
+ .dsPair .dsRigBar .dsStops button{font-size:11px}
+ .dsPair .dsRigBar .dsControl:has(.dsMetric:not([hidden])){gap:4px;padding:0 5px}
+ .dsPair .dsControl .dsMetric{width:39px}
+ .dsPair .dsControl:has(.dsMetric:not([hidden])) .dsPick{min-width:0}
+}
+@container (width < 210px){
+ .dsPair .dsRigBar .dsStops:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dsPair .dsControl:has(.dsMetric:not([hidden])) label output{display:none}
+}
+.dsDivider{position:relative;display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:none}
+.dsDivider:after{content:"";width:3px;height:36px;border-radius:4px;background:#505156}
+.dsDivider:is(:hover,:active):after{background:#ffca86}
+.dsModes{display:inline-flex;align-items:center;flex:none;gap:2px;padding:3px;background:#26272b;border-radius:9px}
+.dsModes [data-ds-view],.lsMesh .mxBar .dsModes button[data-ds-view]{display:flex;gap:6px;align-items:center;padding:0 10px;height:26px;margin:0;font:12px var(--ls-font);color:#c7c7cd;border-radius:6px;white-space:nowrap}
+.dsModes [data-ds-view][aria-pressed=true],.lsMesh .mxBar .dsModes button[data-ds-view][aria-pressed=true]{background:#503c28;color:#ffdaaa}
+.dsPair:not([data-view=dual]){grid-template-columns:minmax(0,1fr)}
+.dsPair:not([data-view=dual]) .dsDivider,.dsPair[data-view=camera] .dsSet{display:none}
+.dsPair[data-view=set] .dsCamera{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.dsEntry{display:none}
+.dsPair[data-enter=playing] .dsEntry{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:10px;align-items:center;z-index:4;padding:5px 7px 5px 13px;background:#121315db;border:1px solid #ffffff18;border-radius:10px;backdrop-filter:blur(9px);font-size:12px}
+.dsEntry i{flex:1;height:2px;background:#444}
+.dsEntry i:after{content:"";display:block;background:#ffca8b;width:100%;height:100%;transform-origin:left;animation:dsProgress 2.05s linear both}
+@keyframes dsProgress{from{transform:scaleX(0)}}
+.dsEntry button{font-size:12px;height:28px;color:var(--gold)}
+.dsPair[data-enter=playing] .dsCamera{opacity:calc(.16 + .84 * var(--reveal,0))}
+.dsPair[data-enter=playing] .dsPin{opacity:var(--reveal,0)}
+.dsPair[data-enter=playing] .dsControl{visibility:hidden}
+#meshRoom .mxCenter{padding-inline:12px;container:mx / inline-size}
+#meshRoom .mxBar{gap:12px}
+#meshRoom .mxBar [data-m=status]{margin-left:auto}
+#meshRoom .mxBar [data-m=aim]{margin-left:0}
+#meshRoom .mxBar [data-m=grid]{margin-left:0}
+#meshRoom .lsMesh .mxFoot [data-m=closeup]{border:1px solid #ffffff20;height:27px;border-radius:7px;padding:0 10px}
+#meshRoom .lsMesh .mxFoot [data-m=closeup][aria-pressed=true]{border-color:#ffc78770;color:#ffcf96;background:#443021}
+@container mx (width < 405px){#meshRoom .lsMesh .mxFoot [data-m=gesture]{display:none}}
+#center>nav{gap:6px;padding:0 13px}
+#center{container:sample / inline-size}
+#center>nav #resolution{display:none}
+#center>nav .status{margin-left:4px}
+#center>nav #fit,#meshRoom .lsMesh .mxBar button.dsFit{display:inline-flex;align-items:center;flex:none;gap:5px;height:28px;width:auto;padding:0 8px;color:#f4cc98;background:#f5c37b0f;border:1px solid #ffc79227;border-radius:7px;font-size:12px}
+#center>nav #fit span,#meshRoom .lsMesh .mxBar button.dsFit span{display:inline;white-space:nowrap;color:inherit}
+#center>nav #fit:hover,#meshRoom .lsMesh .mxBar button.dsFit:hover{color:#ffe2bc;background:#ffc79222}
+#meshRoom .lsMesh .mxBar button.dsFit{margin-left:0}
+#meshRoom .lsMesh .mxBar button.dsFit span:before{display:none}
+@container (width < 390px){.dsControl{padding:0 9px;gap:6px;height:36px}.dsUnit{display:none}.dsControl output{font-size:11px}.dsControl label{gap:6px}.dsPair .dsWorld .dsPin{width:22px;height:22px}.dsCamera #tools{padding:2px;gap:1px}.dsCamera #tools .ic{width:26px;height:25px}.dsCamera #percentage{font-size:11px;padding:0 3px}}
+@container (width < 243px){.dsControl .dsAngle{display:none}.dsCamera #tools .line,.dsCamera #tools #percentage{display:none}.dsCamera #tools .ic{width:22px}}
+@container mx (width < 730px){#meshRoom .mxBar [data-m=status]{display:none}#meshRoom .mxBar [data-m=dims]{margin-left:auto}#meshRoom .mxBar .dsModes button[data-ds-view]{padding-inline:7px}#meshRoom .mxBar{gap:6px}}
+@container mx (width < 585px){#meshRoom .mxBar [data-m=dims]{display:none}#meshRoom .mxBar [data-m=aim]{margin-left:auto}.dsModes svg{display:none}}
+@container mx (width < 460px){#meshRoom .mxBar button[data-m=aim],#meshRoom .mxBar button[data-m=grid]{padding:0 5px}#meshRoom .mxFoot{font-size:11px}#meshRoom .mxBar .dsModes button[data-ds-view]{padding-inline:5px}}
+@container sample (width < 730px){#center>nav .status{display:none}#center>nav{padding-inline:9px}#center>nav #cameraHint{padding:0 4px}#center>nav .dsModes button{padding:0 6px}}
+@container sample (width < 580px){#center>nav .dsModes svg,#center>nav #cameraHint{display:none}#center>nav{gap:3px}#center>nav .ic,#center>nav #fit{width:29px;padding:0}}
+@media(max-width:1160px){
+ #meshRoom[data-mode=pro] .lsMesh{grid-template-columns:136px minmax(0,1fr) 240px}
+ #meshRoom[data-mode=pro] .mxRail{padding-inline:10px}
+ #meshRoom .mxStyles button{padding-inline:4px;font-size:12px;gap:6px}
+ #meshRoom .mxStyles i{width:34px}
+}
+@media(max-width:980px){#meshRoom[data-mode=pro] .lsMesh{grid-template-columns:114px minmax(0,1fr) 224px}#meshRoom .mxStyles i{width:22px}#meshRoom .mxStyles button[aria-pressed=true]:after{display:none}}
+@media(prefers-reduced-motion:reduce){.dsEntry i:after{animation:none}}
+@container mx (width < 770px){#meshRoom .mxBar [data-m=status]{display:none}#meshRoom .mxBar [data-m=dims]{margin-left:auto}}
+@container mx (width < 620px){#meshRoom .mxBar [data-m=dims]{display:none}#meshRoom .lsMesh .mxBar button.dsFit{margin-left:auto}#meshRoom .lsMesh .mxBar [data-m=aim]{margin-left:0}}
+@container mx (width < 490px){#meshRoom .mxBar .dsModes svg,#meshRoom .lsMesh .mxBar button.dsFit svg{display:none}#meshRoom .lsMesh .mxBar button.dsFit{padding:0 5px}}
+@container mx (width < 382px){#meshRoom .lsMesh .mxBar button.dsFit svg{display:block}#meshRoom .lsMesh .mxBar button.dsFit span{display:none}#meshRoom .lsMesh .mxBar:not(.mxFoot) button{padding-inline:4px}}
+@container sample (width < 660px){#center>nav #cameraHint{display:none}}
+@container sample (width < 515px){#center>nav #fit span{display:none}}
+@container sample (width < 413px){#center>nav #fit{padding:0 4px}#center>nav .dsModes button{padding:0 4px}}
+@container (width < 225px){.dsControl{padding-inline:5px;gap:4px}.dsControl .dsPick{min-width:0;font-size:11px}.dsControl label{gap:4px}.dsControl output{min-width:25px}}
+@container (width < 173px){.dsControl label output{display:none}}
+/* Identical protection controls stay accessible in all three views. */
+.dsLocks{display:flex;flex:none;align-items:center;gap:1px;background:#202125;border:1px solid #ffffff12;padding:2px;border-radius:8px}
+#center>nav .dsLocks button,#meshRoom .lsMesh .mxBar .dsLocks button{height:25px;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:0 7px;white-space:nowrap;font:12px var(--ls-font);color:#c2c4cb;background:transparent;border:0;border-radius:5px}
+:is(#center>nav,#meshRoom .lsMesh .mxBar) .dsLocks button:is(:hover,:focus-visible){color:#fff;background:#36383e}
+:is(#center>nav,#meshRoom .lsMesh .mxBar) .dsLocks button[aria-pressed=true]{color:#ffda9f;background:#503a26}
+.dsLocks button[aria-pressed=true] svg{fill:#ffbf7424}
+.dsLocks svg{width:14px;height:14px}
+.dsPair .dsWorld .dsGuides{position:absolute;top:11px;right:79px;display:grid;place-items:center;height:28px;width:28px;min-width:0;padding:0;background:#141518b8;color:#dedee0;backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:8px}
+.dsPair .dsWorld .dsGuides[aria-pressed=true]{background:#372c21db;border-color:#e8b57457;color:#ffd194}
+.dsPair .dsWorld .dsGuides:hover{color:white;border-color:#ffe1ac99}
+html:not([data-motion=on]) .dsWorld .dsGuides,.dsPair[data-enter=playing] .dsGuides{right:45px}
+@media(prefers-reduced-motion:reduce){.dsPair .dsWorld .dsGuides{right:45px}}
+.dsPair .dsWorld .dsPin.dsProtected{cursor:default}
+.dsPair .dsRigBar .dsControl input:disabled{opacity:.55;cursor:default}
+.dsLightControls:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 9px 8px}
+.dsPair .dsLightControls button{height:26px;display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;white-space:nowrap;background:#282a2f;border:1px solid transparent;font:12px var(--ls-font);border-radius:6px;padding:0 4px;color:#bfc0c6}
+.dsPair .dsLightControls button span{font:12px var(--ls-num);color:inherit}
+.dsPair .dsLightControls button:hover{color:#fff;background:#34353a}
+.dsPair .dsLightControls button[aria-pressed=true]{color:#ffdaaa;background:#443527;border-color:#f1c37c2c}
+@container (width < 305px){.dsPair .dsLightControls button{gap:3px;font-size:11px}.dsPair .dsLightControls button span{font-size:11px}}
+@container (width < 241px){.dsPair .dsLightControls button span,.dsWorld .dsName{display:none}}
+@container (width < 210px){.dsPair .dsLightControls button{height:54px}}
+@container mx (width < 880px){#meshRoom .mxBar [data-m=status]{display:none}#meshRoom .mxBar [data-m=dims]{margin-left:auto}}
+@container mx (width < 763px){#meshRoom .mxBar [data-m=dims]{display:none}#meshRoom .lsMesh .mxBar button.dsFit{margin-left:auto}}
+@container mx (width < 650px){#meshRoom .lsMesh .mxBar .dsLocks button{padding:0 5px;font-size:11px}#meshRoom .mxBar .dsModes svg{display:none}}
+@container mx (width < 538px){#meshRoom .lsMesh .mxBar .dsLocks button{padding:0 3px}#meshRoom .lsMesh .mxBar .dsLocks svg,#meshRoom .lsMesh .mxBar button.dsFit span{display:none}#meshRoom .lsMesh .mxBar button.dsFit svg{display:inline}#meshRoom .lsMesh .mxBar .dsModes button[data-ds-view]{padding:0 4px}#meshRoom .lsMesh .mxBar:not(.mxFoot){gap:4px}}
+@container sample (width < 902px){#center>nav .status{display:none}}
+@container sample (width < 815px){#center>nav #cameraHint{display:none}}
+@container sample (width < 725px){#center>nav .dsModes svg{display:none}#center>nav .dsLocks button{padding:0 5px}}
+@container sample (width < 580px){#center>nav #fit span{display:none}#center>nav .dsLocks button{padding:0 4px}#center>nav .dsModes button{padding:0 4px}}
+@container sample (width < 482px){#center>nav .dsLocks svg{display:none}#center>nav .dsLocks button{font-size:11px;padding:0 3px}}

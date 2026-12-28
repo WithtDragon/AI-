@@ -1,0 +1,79 @@
+/* Dedicated Windows start centre. Each view occupies the application window. */
+/* Keep layout measurable for the aperture without painting the home screen during parsing. */
+#lobby.desktop[data-starting]{visibility:hidden}
+#lobby.desktop{--rail:clamp(185px,16vw,248px);--edge:clamp(23px,2.4vw,54px);--gap:clamp(12px,1.2vw,24px);--bar:0;
+ display:grid;grid-template-columns:var(--rail) minmax(0,1fr);overflow:hidden;background:#121214;color:#f5f2ec;user-select:none}
+#lobby .rail{display:flex;flex-direction:column;padding:0 14px 14px;background:#1b1c1f;border-right:1px solid #343437;overflow:auto}
+#lobby .deskBrand{display:flex;align-items:center;font-size:21px;font-weight:650;letter-spacing:-.85px;white-space:nowrap;height:clamp(82px,12vh,125px);padding-left:6px}
+#lobby .deskBrand svg{height:31px;width:31px;margin-right:9px;color:var(--gold)}
+#lobby .deskBrand sup{font:600 11px var(--type);letter-spacing:.02em;color:var(--gold);margin-left:4px}
+#lobby .rail button{width:100%;height:42px;padding:0 13px;justify-content:flex-start;gap:11px;border-radius:7px;font-size:14px;color:#cacbd2}
+#lobby .rail button:hover{background:#ffffff0c;color:#fff}
+#lobby .rail .fileActions button{border:1px solid #424246;color:#f5f0e7}
+#lobby .rail #newProject{margin:0 0 9px;background:var(--gold);color:#271807;border-color:transparent;font-weight:650}
+#lobby .rail #newProject:hover{background:#ffd59e}
+#lobby .rail kbd{font:12px "Segoe UI",sans-serif;color:inherit;opacity:.65}
+#lobby .rail .views{margin-top:25px;padding-top:20px;border-top:1px solid #353537;display:grid;gap:5px}
+#lobby .rail button[aria-current]{background:#38302a;color:var(--gold)}
+#lobby .railFoot{display:flex;align-items:center;gap:8px;padding:19px 9px 3px;border-top:1px solid #343438;margin-top:12px;font-size:12px;color:#a29f9d}
+#lobby .railFoot span{margin-left:auto;font:12px var(--type)}
+#lobby .deskPage{min-width:0;min-height:0;padding:var(--edge);overflow-y:auto;overflow-x:hidden}
+#lobby #start{display:grid;grid-template-rows:minmax(340px,1fr) auto;gap:clamp(15px,2.8vh,36px)}
+#lobby #cover{height:100%;min-height:0;border-radius:13px;box-shadow:inset 0 0 0 1px #ffffff1c;container-type:size}
+#cover .wordmark{top:10%;height:24%;left:5%;width:90%}
+#cover .artwork{height:min(68%,54cqw);left:74%;bottom:17.2%}
+#cover .subhead{left:5%;top:40.5%;font-size:clamp(24px,min(6.8cqh,3.9cqw),62px)}
+#cover .opening{top:52.7%;left:5%;text-align:left}
+#cover .opening p{font-size:clamp(13px,1.32cqw,20px);color:#f6e7d7dc;letter-spacing:.08em}
+#cover .openActions{margin-top:clamp(14px,4.8cqh,42px);gap:12px;justify-content:start}
+#lobby.desktop .paper,#lobby.desktop .outline{height:clamp(37px,5.4vh,51px);padding:0 clamp(13px,1.3vw,25px);gap:11px;font-size:14px;border-radius:7px}
+#cover .coverFoot{bottom:4.3%;justify-content:end;left:5%;right:4.5%}
+#lobby.desktop .turn{height:34px;width:34px}
+#lobby.desktop .lightInfo{font-size:13px;margin-right:6px;gap:11px}
+#lobby .launchHead{display:flex;align-items:center;gap:12px;height:27px;margin:0 0 12px;font-size:16px;font-weight:600}
+#lobby .launchHead span{font:12px var(--type);color:#aba59c}
+#lobby #seePrints .ico{width:14px}
+#lobby .film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#lobby .film button{width:100%;display:flex;flex-direction:column;gap:9px;align-items:start;font-size:13px;color:#cfced1}
+#lobby .film img{width:100%;height:clamp(78px,min(15.4vh,10.1vw),220px);object-fit:cover;border-radius:8px;background:#0d0d0e;transition:filter .2s}
+#lobby .film button:hover img{filter:brightness(1.15);outline:1px solid #fff4}
+#lobby .film button[aria-pressed=true] img{outline:2px solid var(--gold);outline-offset:2px}
+#lobby .film button[aria-pressed=true]{color:var(--gold)}
+#lobby #prints{display:grid;grid-template-rows:auto minmax(320px,1fr) auto;gap:clamp(16px,3.3vh,46px)}
+#lobby .deskHeading{display:flex;align-items:center;justify-content:space-between;gap:24px}
+#lobby .deskHeading h2{font-size:clamp(24px,2.3vw,43px);margin:0;letter-spacing:.02em}
+#lobby .deskHeading span{color:#ada398;font:14px var(--type);letter-spacing:.12em}
+#proofArea{display:grid;grid-template-columns:minmax(0,1fr) clamp(218px,20vw,365px);gap:3vw;align-items:center}
+#lightbox{align-self:stretch;border-radius:11px;overflow:hidden;position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 15px;background:radial-gradient(ellipse at center,var(--wash),#0b0b0c)}
+#lightbox img{position:absolute;left:11%;top:6%;width:78%;height:88%;object-fit:contain;transition:opacity .34s,transform .45s}
+#lightbox img[aria-hidden=true]{opacity:0;transform:translateY(6%) scale(.94)}
+#lobby .proofInfo h3,#lobby .workspaceDraft h3{font-size:clamp(23px,2vw,43px);margin:12px 0 7px;overflow-wrap:anywhere;line-height:1.25}
+#lobby .proofInfo p,#lobby .workspaceDraft p{line-height:1.8;color:#c0bcba;font-size:14px}
+#lobby .proofInfo dl{display:grid;grid-template-columns:25% auto;margin:2.7vh 0;border-block:1px solid #fff2;row-gap:8px;padding:2.4vh 0}
+#lobby .proofInfo dt,#lobby .proofInfo small{color:#aaa5a0}
+#lobby .proofInfo dd{margin:0}
+#lobby .proofInfo small{display:block;margin-top:13px;font-size:12px}
+#lobby .workspaceDraft{margin:24px 0 30px;border-block:1px solid #fff2;padding:20px 0;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:5%;align-items:center}
+#lobby #draft{background:#0c0c0e;height:clamp(220px,36vh,510px);border-radius:8px}
+#lobby #draft canvas{width:100%;height:100%;object-fit:contain}
+#lobby .workspaceDraft .openActions{margin-top:24px}
+#lobby #homeTakes{margin:15px 0 0}
+#backHome:after{content:"‹";margin-left:auto;padding-right:12px;color:#bcb6ac;font-size:20px}
+@media(max-width:1150px){
+ #lobby .rail{padding-inline:10px}
+ #lobby .deskBrand{font-size:18px}
+ #lobby .deskBrand svg{width:26px}
+ #lobby .rail button{padding:0 10px}
+ #lobby.desktop{--edge:20px}
+ #lobby.desktop .paper,#lobby.desktop .outline{font-size:13px;gap:8px}
+ #backHome:after{display:none}
+}
+@media(max-height:660px){
+ #lobby.desktop{--edge:17px}
+ #lobby .launchHead{margin-bottom:7px}
+ #lobby #prints{gap:12px}
+ #lobby .proofInfo dl{margin:14px 0;padding:12px 0}
+ #lobby .proofInfo small{margin-top:9px}
+ #lobby .proofInfo p{font-size:13px}
+ #lobby #cover .openActions{margin-top:13px}
+}
